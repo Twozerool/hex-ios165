@@ -137,7 +137,7 @@ struct MeetingInstrument: View {
                     Text(verbatim: HexTheme.formatLongClock(Double(tick / 5)))
                         .font(.system(size: 10, weight: .medium))
                         .monospacedDigit()
-                        .foregroundStyle(Color.white.opacity(0.40 * shown)),
+                        .foregroundColor(Color.white.opacity(0.40 * shown)),
                     at: CGPoint(x: x, y: top + 16)
                 )
             }

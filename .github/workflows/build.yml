@@ -34,6 +34,7 @@ jobs:
       - name: Build (unsigned, Release, iOS device)
         run: |
           cd ios
+          set +e
           xcodebuild \
             -project HEXMobile.xcodeproj \
             -scheme HEXMobile \
@@ -44,8 +45,11 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
             COMPRESS_APP_BUNDLES=YES \
-            | tee build.log | grep -E "error:|warning: .*(deprecated|unavailable)|BUILD" || true
-          tail -40 build.log
+            > build.log 2>&1
+          status=$?
+          grep -E "error:|BUILD (SUCCEEDED|FAILED)" build.log | sort -u | head -80
+          tail -5 build.log
+          exit $status
 
       - name: Package unsigned IPA
         run: |

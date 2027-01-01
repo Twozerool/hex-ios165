@@ -278,7 +278,7 @@ private struct TypingFixEditSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var typed: String
     @State private var final: String
-    @FocusState private var focusedField: Field? = nil
+    @FocusState private var focusedField: Field?
 
     init(
         fix: TypingJournalFix,

@@ -124,10 +124,10 @@ struct DictationSettingsPage: View {
                 if #available(iOS 18.0, *) {
                     // Apple's Translation framework is iOS 18+; the row stays hidden below.
                     TranslateDictationRow()
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 10)
+                        .frame(minHeight: 50)
                 }
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 10)
-                    .frame(minHeight: 50)
             }
 
             SettingsSectionHeader(title: "Formatting")
