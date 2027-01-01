@@ -205,7 +205,9 @@ extension View {
     @ViewBuilder
     func reportWidthCompat(_ action: @escaping (CGFloat) -> Void) -> some View {
         if #available(iOS 18.0, *) {
-            onGeometryChange(for: CGFloat.self) { $0.size.width } action: action
+            self.onGeometryChange(for: CGFloat.self, of: { $0.size.width }) { newWidth in
+                action(newWidth)
+            }
         } else {
             background(GeometryReader { geo in
                 Color.clear.preference(key: HexViewWidthKey.self, value: geo.size.width)
@@ -218,7 +220,9 @@ extension View {
     @ViewBuilder
     func reportHeightCompat(_ action: @escaping (CGFloat) -> Void) -> some View {
         if #available(iOS 18.0, *) {
-            onGeometryChange(for: CGFloat.self) { $0.size.height } action: action
+            self.onGeometryChange(for: CGFloat.self, of: { $0.size.height }) { newHeight in
+                action(newHeight)
+            }
         } else {
             background(GeometryReader { geo in
                 Color.clear.preference(key: HexViewHeightKey.self, value: geo.size.height)
