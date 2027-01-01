@@ -478,7 +478,7 @@ struct MultilingualModelStatus: View {
                             .accessibilityIdentifier("multilingual-model-status")
                         Text("Until then, Hex uses its usual model.")
                             .font(.footnote)
-                            .foregroundStyle(HexTheme.textMuted)
+                            .foregroundColor(HexTheme.textMuted)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     Spacer(minLength: 0)

@@ -108,7 +108,7 @@ struct OnboardingTopBar: View {
                 if let onSkip {
                     Button("Skip", action: onSkip)
                         .font(.body.weight(.medium))
-                        .foregroundStyle(HexTheme.textMuted)
+                        .foregroundColor(HexTheme.textMuted)
                         .frame(minWidth: 44, minHeight: 44, alignment: .trailing)
                         .contentShape(Rectangle())
                         .buttonStyle(.plain)
@@ -199,7 +199,7 @@ struct OnboardingFailure: View {
         VStack(spacing: 12) {
             Text(message)
                 .font(.body)
-                .foregroundStyle(HexTheme.textMuted)
+                .foregroundColor(HexTheme.textMuted)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
             OnboardingSecondaryButton(title: "Try again", icon: "arrow.clockwise", action: onRetry)
@@ -213,7 +213,7 @@ struct OnboardingPrivacyLine: View {
     var body: some View {
         Label("Your voice never leaves this iPhone.", systemImage: "lock")
             .font(.subheadline)
-            .foregroundStyle(HexTheme.textMuted)
+            .foregroundColor(HexTheme.textMuted)
             .multilineTextAlignment(.center)
             .labelStyle(OnboardingInlineLabelStyle())
     }
@@ -264,7 +264,7 @@ struct OnboardingPermissionRow: View {
                     .foregroundStyle(HexTheme.textBase)
                 Text(detail)
                     .font(.subheadline)
-                    .foregroundStyle(HexTheme.textMuted)
+                    .foregroundColor(HexTheme.textMuted)
             }
             .lineLimit(1)
             .minimumScaleFactor(0.85)

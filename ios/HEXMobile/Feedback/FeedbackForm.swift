@@ -206,14 +206,14 @@ struct FeedbackForm: View {
 
         Text("With an email, the team can reply. Without one, your feedback is anonymous.")
             .font(.footnote)
-            .foregroundStyle(HexTheme.textMuted)
+            .foregroundColor(HexTheme.textMuted)
             .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, 16)
             .padding(.top, -8)
 
         Text(whatIsSent)
             .font(.footnote)
-            .foregroundStyle(HexTheme.textMuted)
+            .foregroundColor(HexTheme.textMuted)
             .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, 16)
 
@@ -231,7 +231,7 @@ struct FeedbackForm: View {
                     .tint(HexTheme.textBase)
                 Text(sender.attempt > 1 ? String(localized: "Sending… trying again") : String(localized: "Sending…"))
                     .font(.footnote)
-                    .foregroundStyle(HexTheme.textMuted)
+                    .foregroundColor(HexTheme.textMuted)
             }
             .padding(.horizontal, 16)
             .accessibilityElement(children: .combine)
@@ -256,7 +256,7 @@ struct FeedbackForm: View {
                             Text("Add")
                                 .font(.footnote)
                         }
-                        .foregroundStyle(HexTheme.textMuted)
+                        .foregroundColor(HexTheme.textMuted)
                         .frame(width: 84, height: 120)
                         .background(HexTheme.bgBase, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                     }
@@ -265,7 +265,6 @@ struct FeedbackForm: View {
             }
             .padding(.vertical, 2)
         }
-        .scrollClipDisabled()
     }
 
     private func thumbnail(_ data: Data, index: Int) -> some View {
@@ -377,7 +376,7 @@ struct FeedbackForm: View {
                 ? String(localized: "It's with the Hex team. It was sent anonymously, so it can't be answered.")
                 : String(localized: "It's with the Hex team."))
             .font(.body)
-            .foregroundStyle(HexTheme.textMuted)
+            .foregroundColor(HexTheme.textMuted)
             .fixedSize(horizontal: false, vertical: true)
         OnboardingPrimaryButton(title: "Done") { dismiss() }
             .padding(.top, 4)
@@ -399,7 +398,7 @@ private struct FeedbackHeader: View {
             Button(action: close) {
                 Image(systemName: "xmark")
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(HexTheme.textMuted)
+                    .foregroundColor(HexTheme.textMuted)
                     .frame(width: 30, height: 30)
                     .background(Color.white.opacity(0.07), in: Circle())
                     .frame(width: 44, height: 44, alignment: .trailing)

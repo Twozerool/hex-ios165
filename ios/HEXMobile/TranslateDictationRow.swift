@@ -62,7 +62,7 @@ struct TranslateDictationRow: View {
                         .foregroundStyle(HexTheme.textBase)
                     Text("Speak one language, insert another")
                         .font(.footnote)
-                        .foregroundStyle(HexTheme.textMuted)
+                        .foregroundColor(HexTheme.textMuted)
                 }
             }
             .tint(HexTheme.success)
@@ -71,7 +71,7 @@ struct TranslateDictationRow: View {
                 HStack {
                     Text("Translate to")
                         .font(.subheadline)
-                        .foregroundStyle(HexTheme.textMuted)
+                        .foregroundColor(HexTheme.textMuted)
                     Spacer()
                     Menu {
                         ForEach(languages, id: \.minimalIdentifier) { language in
@@ -157,13 +157,13 @@ struct TranslateDictationRow: View {
     private func note(_ text: LocalizedStringKey) -> some View {
         Text(text)
             .font(.footnote)
-            .foregroundStyle(HexTheme.textMuted)
+            .foregroundColor(HexTheme.textMuted)
     }
 
     private func note(verbatim text: String) -> some View {
         Text(verbatim: text)
             .font(.footnote)
-            .foregroundStyle(HexTheme.textMuted)
+            .foregroundColor(HexTheme.textMuted)
     }
 
     /// The switch, turned by the person: on, it asks Apple for the pair's packs.
@@ -243,7 +243,7 @@ struct TranslateDictationRow: View {
         default: break
         }
         #endif
-        return await LanguageAvailability().status(from: source, to: target)
+        return await TranslationEngine.pairStatus(of: LanguageAvailability().status(from: source, to: target))
     }
 
     private func name(of language: Locale.Language) -> String {

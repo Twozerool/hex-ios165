@@ -6,7 +6,9 @@ struct MeetingTranscriptView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.verticalSizeClass) private var heightClass
     @ObservedObject var controller: MeetingsController
+    #if DEBUG
     @ObservedObject private var director = MeetingsDirector.shared
+    #endif
     let id: String
     /// Beside the list, where leaving a deleted meeting is the list's to do.
     var isPane = false
@@ -145,8 +147,8 @@ struct MeetingTranscriptView: View {
                 .frame(maxWidth: .infinity)
             }
             .scrollDismissesKeyboard(.interactively)
-            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
-            .onScrollGeometryChange(for: Bool.self) { $0.contentOffset.y + $0.contentInsets.top > 38 } action: { _, past in
+            .reportWidthCompat { width = $0 }
+            .onScrollGeometryChangeCompat(for: Bool.self) { $0.contentOffset.y + $0.contentInsets.top > 38 } action: { _, past in
                 withAnimation(.easeOut(duration: 0.18)) { isPastTitle = past }
             }
             .onChangeCompat(of: found) { _ in show(meeting, proxy) }
@@ -427,7 +429,7 @@ struct MeetingTranscriptView: View {
         .task(id: copies) {
             guard copies > 0 else { return }
             showsCopied = true
-            AccessibilityNotification.Announcement(String(localized: "Copied")).post()
+            UIAccessibility.post(notification: .announcement, argument: String(localized: "Copied"))
             try? await Task.sleep(for: .seconds(1.5))
             if !Task.isCancelled { showsCopied = false }
         }

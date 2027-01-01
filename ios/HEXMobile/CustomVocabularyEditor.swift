@@ -31,7 +31,7 @@ struct CustomVocabularyEditor: View {
                     } label: {
                         Image(systemName: "xmark")
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(HexTheme.textMuted)
+                            .foregroundColor(HexTheme.textMuted)
                             .frame(width: 26, height: 26)
                             .background(HexTheme.layer02, in: Circle())
                     }
@@ -75,19 +75,19 @@ struct CustomVocabularyEditor: View {
             if isAtLimit {
                 Text("Up to 100 terms")
                     .font(.footnote)
-                    .foregroundStyle(HexTheme.textMuted)
+                    .foregroundColor(HexTheme.textMuted)
             }
 
             if let notice {
                 Text(notice)
                     .font(.footnote)
-                    .foregroundStyle(HexTheme.textMuted)
+                    .foregroundColor(HexTheme.textMuted)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
             Text(footer)
             .font(.footnote)
-            .foregroundStyle(HexTheme.textMuted)
+            .foregroundColor(HexTheme.textMuted)
             .fixedSize(horizontal: false, vertical: true)
         }
         .onAppear {
@@ -153,7 +153,7 @@ struct KeyboardVocabularyRow: View {
                 Spacer(minLength: 8)
                 Image(systemName: "chevron.right")
                     .font(.subheadline.weight(.medium))
-                    .foregroundStyle(HexTheme.textMuted)
+                    .foregroundColor(HexTheme.textMuted)
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 10)

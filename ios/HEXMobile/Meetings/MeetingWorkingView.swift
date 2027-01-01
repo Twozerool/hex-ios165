@@ -138,7 +138,7 @@ private struct MeetingStepRow: View {
                             .font(.subheadline.weight(.medium))
                             .monospacedDigit()
                             .foregroundStyle(MeetingInk.secondary)
-                            .contentTransition(reduceMotion ? .identity : .numericText(value: fraction))
+                            .contentTransition(reduceMotion ? .identity : .numericText())
                             .animation(reduceMotion ? nil : .spring(response: 0.3, dampingFraction: 0.85), value: fraction)
                     }
                 }

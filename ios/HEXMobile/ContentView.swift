@@ -18,7 +18,7 @@ private struct AppWarmRemainingLabel: View {
         Text(dictation.keyboardSessionDisplayRemaining)
             .font(.subheadline.weight(.medium))
             .monospacedDigit()
-            .foregroundStyle(HexTheme.textMuted)
+            .foregroundColor(HexTheme.textMuted)
     }
 }
 
@@ -614,7 +614,7 @@ struct ContentView: View {
                 } label: {
                     Image(systemName: "xmark")
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(HexTheme.textMuted)
+                        .foregroundColor(HexTheme.textMuted)
                         .frame(width: stageCancelWidth, height: stageControlHeight)
                         .background(Color.white.opacity(0.085), in: Circle())
                         .frame(minWidth: 44, minHeight: stageWellHeight, alignment: .leading)
@@ -661,7 +661,7 @@ struct ContentView: View {
             HStack(spacing: 12) {
                 Text(dictation.modelPreparation.detail)
                     .font(.subheadline.weight(.medium))
-                    .foregroundStyle(HexTheme.textMuted)
+                    .foregroundColor(HexTheme.textMuted)
                     .lineLimit(1)
                     .minimumScaleFactor(0.85)
                     .layoutPriority(1)
@@ -673,7 +673,7 @@ struct ContentView: View {
 
             Text("Allow microphone access…")
                 .font(.subheadline.weight(.medium))
-                .foregroundStyle(HexTheme.textMuted)
+                .foregroundColor(HexTheme.textMuted)
                 .hexControlReveal(showPermission, reduceMotion: reduceMotion, scale: 0.96, blur: 2.0)
 
             Button {
@@ -686,7 +686,7 @@ struct ContentView: View {
                     HStack(spacing: 6) {
                         Image(systemName: primaryActionIcon)
                             .font(.subheadline.weight(.medium))
-                            .foregroundStyle(HexTheme.textMuted)
+                            .foregroundColor(HexTheme.textMuted)
                         Text(primaryActionLabel)
                             .font(.body.weight(.medium))
                             .lineLimit(1)
@@ -743,7 +743,7 @@ struct ContentView: View {
                     }
                 }
                 .font(.subheadline.weight(.medium))
-                .foregroundStyle(HexTheme.textMuted)
+                .foregroundColor(HexTheme.textMuted)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 4)
                 .frame(minHeight: 30)
@@ -804,7 +804,7 @@ struct ContentView: View {
                             openedFromKeyboard = false
                         }
                         .font(.subheadline.weight(.medium))
-                        .foregroundStyle(HexTheme.textMuted)
+                        .foregroundColor(HexTheme.textMuted)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 4)
                         .frame(minHeight: 30)
@@ -829,7 +829,7 @@ struct ContentView: View {
 
                             Text(status ?? " ")
                                 .font(.body.weight(.medium))
-                                .foregroundStyle(HexTheme.textMuted)
+                                .foregroundColor(HexTheme.textMuted)
                                 .multilineTextAlignment(.center)
                                 .lineLimit(2)
                                 .hexTrayReveal(!showRecordingControls && status != nil, reduceMotion: reduceMotion, offsetY: 2)
@@ -857,7 +857,7 @@ struct ContentView: View {
                                     } label: {
                                         Image(systemName: "xmark")
                                             .font(.subheadline.weight(.semibold))
-                                            .foregroundStyle(HexTheme.textMuted)
+                                            .foregroundColor(HexTheme.textMuted)
                                             .frame(width: handoffCancelWidth, height: handoffControlHeight)
                                             .background(Color.white.opacity(0.085), in: Circle())
                                             .frame(minWidth: 44, minHeight: handoffWellHeight, alignment: .leading)
@@ -999,7 +999,7 @@ struct ContentView: View {
         HStack(spacing: 10) {
             Image(systemName: "info.circle.fill")
                 .font(.body)
-                .foregroundStyle(HexTheme.textMuted)
+                .foregroundColor(HexTheme.textMuted)
             Text(message)
                 .font(.subheadline)
                 .foregroundStyle(HexTheme.textBase)

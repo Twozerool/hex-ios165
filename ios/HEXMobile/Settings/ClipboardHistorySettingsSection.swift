@@ -76,7 +76,7 @@ struct ClipboardHistorySettingsSection: View {
             }
             Text("Applies to unpinned clips. Pinned clips stay until you delete them.")
                 .font(.footnote)
-                .foregroundStyle(HexTheme.textMuted)
+                .foregroundColor(HexTheme.textMuted)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.horizontal, 16)
@@ -92,7 +92,7 @@ struct ClipboardHistorySettingsSection: View {
                     .foregroundStyle(HexTheme.textBase)
                 Text("For automatic capture and Universal Clipboard, choose Settings › Apps › Hex › Paste from Other Apps › Allow.")
                     .font(.footnote)
-                    .foregroundStyle(HexTheme.textMuted)
+                    .foregroundColor(HexTheme.textMuted)
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 4)
@@ -125,7 +125,7 @@ struct ClipboardHistorySettingsSection: View {
                 Spacer(minLength: 8)
                 Text(counts.summaryText)
                     .font(.footnote)
-                    .foregroundStyle(HexTheme.textMuted)
+                    .foregroundColor(HexTheme.textMuted)
                     .multilineTextAlignment(.trailing)
             }
             .frame(maxWidth: .infinity, minHeight: 50, alignment: .leading)

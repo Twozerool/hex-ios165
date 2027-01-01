@@ -120,7 +120,7 @@ struct MeetingPlayerBar: View {
             Button(action: toggle) {
                 Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
                     .font(.system(size: 15, weight: .semibold))
-                    .contentTransition(.symbolEffect(.replace))
+                    
                     // A triangle's weight is left of its middle.
                     .offset(x: player.isPlaying ? 0 : 1)
                     .foregroundStyle(HexTheme.textContrast)

@@ -4,7 +4,9 @@ import SwiftUI
 struct MeetingRenameSheet: View {
     @Environment(\.dismiss) private var dismiss
     @ObservedObject var controller: MeetingsController
+    #if DEBUG
     @ObservedObject private var director = MeetingsDirector.shared
+    #endif
     let meeting: Meeting
     let speaker: MeetingSpeaker
     @State private var name = ""
@@ -44,7 +46,6 @@ struct MeetingRenameSheet: View {
             }
             // Whole, and in one piece, while the sheet is still on its way up.
             .fixedSize(horizontal: false, vertical: true)
-            .geometryGroup()
             .padding(.horizontal, 20)
             .padding(.top, 10)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -128,7 +129,7 @@ struct MeetingRenameSheet: View {
 
     private var field: some View {
         HStack(spacing: 8) {
-            TextField("Name", text: $name, prompt: Text(number).foregroundStyle(MeetingInk.tertiary))
+            TextField("Name", text: $name, prompt: Text(number).foregroundColor(MeetingInk.tertiary))
                 .font(.title3)
                 .foregroundStyle(MeetingInk.primary)
                 .tint(color)
@@ -184,7 +185,6 @@ struct MeetingRenameSheet: View {
             .padding(.horizontal, 20)
         }
         .scrollIndicators(.hidden)
-        .scrollClipDisabled()
         .padding(.horizontal, -20)
     }
 

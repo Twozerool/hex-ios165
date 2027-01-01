@@ -51,6 +51,7 @@ nonisolated enum MeetingDiarizerModel {
     }
 
     /// Loads the models once, which compiles them for this iPhone, and marks them complete.
+    @available(iOS 17.0, *)
     static func finishInstall() async throws {
         _ = try await load()
         try Task.checkCancellation()
@@ -62,6 +63,8 @@ nonisolated enum MeetingDiarizerModel {
     }
 
     /// Never the GPU: iOS takes it away from an app in the background.
+    /// FluidAudio's offline diarizer needs iOS 17; below that the model can't be loaded.
+    @available(iOS 17.0, *)
     static func load() async throws -> OfflineDiarizerModels {
         let configuration = MLModelConfiguration()
         configuration.computeUnits = .cpuAndNeuralEngine
@@ -93,6 +96,7 @@ nonisolated enum MeetingDiarizer {
     }
 
     /// Who talks when in `audio`, read from disk as it goes. Empty when nobody does.
+    @available(iOS 17.0, *)
     static func turns(in audio: URL, progress: @escaping @Sendable (Double) -> Void) async throws -> [MeetingVoiceTurn] {
         guard MeetingDiarizerModel.isInstalled else { throw Failure.notInstalled }
         var config = OfflineDiarizerConfig.default
@@ -136,7 +140,9 @@ final class MeetingDiarizerStore: ObservableObject {
         var download: @Sendable (@escaping @Sendable (Double) -> Void) async throws -> Void = {
             try await MeetingDiarizerModel.download(progress: $0)
         }
-        var finish: @Sendable () async throws -> Void = { try await MeetingDiarizerModel.finishInstall() }
+        var finish: @Sendable () async throws -> Void = {
+            if #available(iOS 17.0, *) { try await MeetingDiarizerModel.finishInstall() }
+        }
         var remove: () -> Void = { MeetingDiarizerModel.remove() }
         var installedBytes: () -> Int64 = { KeyboardParakeetDownload.bytesOnDisk(MeetingDiarizerModel.directory) }
     }
@@ -156,6 +162,11 @@ final class MeetingDiarizerStore: ObservableObject {
 
     /// Starts the download, or goes on with one that stopped.
     func download() {
+        if #unavailable(iOS 17.0) {
+            // FluidAudio's speaker diarizer is iOS 17+; iOS 16.5 can't run it.
+            state = .failed(String(localized: "Speaker labels need iOS 17 or later."))
+            return
+        }
         guard task == nil, !isReady else { return }
         if let free = runner.freeBytes(), free < MeetingDiarizerModel.freeSpaceNeeded {
             let needed = KeyboardParakeetDownload.format(MeetingDiarizerModel.freeSpaceNeeded)

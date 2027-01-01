@@ -99,7 +99,7 @@ struct MeetingRow: View {
                     .font(.footnote)
                     .monospacedDigit()
                     .foregroundStyle(MeetingInk.tertiary)
-                    .contentTransition(.numericText(value: stage.fraction))
+                    .contentTransition(.numericText())
             }
         }
     }

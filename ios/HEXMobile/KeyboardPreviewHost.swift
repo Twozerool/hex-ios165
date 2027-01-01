@@ -23,7 +23,7 @@ struct KeyboardSnapshotStage: View {
             VStack(alignment: .leading, spacing: 10) {
                 Text("Messages")
                     .font(.subheadline.weight(.medium))
-                    .foregroundStyle(HexTheme.textMuted)
+                    .foregroundColor(HexTheme.textMuted)
 
                 Text(composerText)
                     .font(.body)

@@ -671,7 +671,7 @@ struct SpeechModelHomeCard: View {
             HStack(alignment: .top, spacing: 10) {
                 Image(systemName: "waveform")
                     .font(.body)
-                    .foregroundStyle(HexTheme.textMuted)
+                    .foregroundColor(HexTheme.textMuted)
                     .padding(.top, 1)
                 VStack(alignment: .leading, spacing: 3) {
                     Text("New: Hex's own speech model")
@@ -679,14 +679,14 @@ struct SpeechModelHomeCard: View {
                         .foregroundStyle(HexTheme.textBase)
                     Text("English dictation, right in the keyboard.")
                         .font(.footnote)
-                        .foregroundStyle(HexTheme.textMuted)
+                        .foregroundColor(HexTheme.textMuted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 4)
                 if !ready {
                     Image(systemName: "chevron.right")
                         .font(.footnote.weight(.semibold))
-                        .foregroundStyle(HexTheme.textMuted)
+                        .foregroundColor(HexTheme.textMuted)
                         .frame(width: 28, height: 28)
                 }
                 if ready {
@@ -696,7 +696,7 @@ struct SpeechModelHomeCard: View {
                     } label: {
                         Image(systemName: "xmark")
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(HexTheme.textMuted)
+                            .foregroundColor(HexTheme.textMuted)
                             .frame(width: 28, height: 28)
                             .contentShape(Rectangle())
                     }

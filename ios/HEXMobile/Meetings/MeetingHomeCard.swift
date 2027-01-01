@@ -115,7 +115,7 @@ private struct MeetingWorkingCard: View {
                     .font(.subheadline.weight(.medium))
                     .monospacedDigit()
                     .foregroundStyle(MeetingInk.secondary)
-                    .contentTransition(.numericText(value: stage.fraction))
+                    .contentTransition(.numericText())
                     .animation(.spring(response: 0.3, dampingFraction: 0.85), value: stage.fraction)
             }
         }

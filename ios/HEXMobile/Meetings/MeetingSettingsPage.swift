@@ -100,7 +100,7 @@ struct MeetingSettingsPage: View {
             Text("\(KeyboardParakeetDownload.format(MeetingDiarizerModel.downloadBytes)) · On-device")
         case .downloading(let fraction):
             Text("Downloading… \(Int(fraction * 100))%")
-                .contentTransition(.numericText(value: fraction))
+                .contentTransition(.numericText())
         case .preparing:
             Text("Getting ready…")
         case .ready:

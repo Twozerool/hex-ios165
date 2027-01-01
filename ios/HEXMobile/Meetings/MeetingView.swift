@@ -23,7 +23,7 @@ struct MeetingView: View {
         ZStack {
             switch step {
             case .recording:
-                MeetingRecordingView(controller: controller, recorder: controller.recorder, id: id).transition(.opacity)
+                MeetingRecordingView(controller: controller, id: id, recorder: controller.recorder).transition(.opacity)
             case .working:
                 MeetingWorkingView(controller: controller, id: id).transition(.opacity)
             case .transcript:

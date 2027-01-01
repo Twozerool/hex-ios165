@@ -109,7 +109,7 @@ struct OnboardingView: View {
     @ObservedObject var dictation: DictationController
     @ObservedObject var monitor: KeyboardSetupMonitor
     @ObservedObject var keyboardSpeech: KeyboardSpeechPreparation
-    @Binding var page: OnboardingPage? = nil
+    @Binding var page: OnboardingPage?
     @Namespace private var pillSpace
     @State private var tryText = OnboardingFixture.current == .tryDone ? "On my way, see you at ten." : ""
     @State private var fixtureModel: OnboardingModel? = OnboardingView.initialFixtureModel
@@ -315,7 +315,7 @@ private struct OnboardingSetupPage: View {
                     Text("speech model")
                 }
                 .font(.body)
-                .foregroundStyle(HexTheme.textMuted)
+                .foregroundColor(HexTheme.textMuted)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
                 .onboardingStagger(2)
@@ -370,7 +370,7 @@ private struct OnboardingDemoPage: View {
                 OnboardingTitle("With Hex")
                 Text("Tap the Hex key and say it.")
                     .font(.body)
-                    .foregroundStyle(HexTheme.textMuted)
+                    .foregroundColor(HexTheme.textMuted)
             }
             .padding(.top, 12)
             .padding(.bottom, 24)
@@ -505,7 +505,7 @@ private struct OnboardingPermissionsPage: View {
                 OnboardingTitle("Let Hex hear you")
                 Text("Hex listens only after you tap the Hex key.")
                     .font(.body)
-                    .foregroundStyle(HexTheme.textMuted)
+                    .foregroundColor(HexTheme.textMuted)
                     .multilineTextAlignment(.center)
             }
             .padding(.bottom, 24)
@@ -556,7 +556,7 @@ private struct OnboardingPermissionsPage: View {
                 }
             }
             .font(.subheadline)
-            .foregroundStyle(HexTheme.textMuted)
+            .foregroundColor(HexTheme.textMuted)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 4)
             .padding(.top, 14)
@@ -628,7 +628,7 @@ struct OnboardingModelWait: View {
                 OnboardingTitle("Almost ready")
                 Text("Getting the speech model ready.")
                     .font(.body)
-                    .foregroundStyle(HexTheme.textMuted)
+                    .foregroundColor(HexTheme.textMuted)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -651,7 +651,7 @@ struct OnboardingModelWait: View {
                             .monospacedDigit()
                     }
                     .font(.subheadline)
-                    .foregroundStyle(HexTheme.textMuted)
+                    .foregroundColor(HexTheme.textMuted)
                 }
                 .frame(maxWidth: 260)
                 .padding(.top, 10)
@@ -759,7 +759,7 @@ private struct OnboardingPracticePage: View {
                         }
                     }
                     .font(.body)
-                    .foregroundStyle(HexTheme.textMuted)
+                    .foregroundColor(HexTheme.textMuted)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.top, -8)
                     .onboardingStagger(2)
@@ -927,7 +927,7 @@ private struct OnboardingPracticePage: View {
             text
         }
         .font(.subheadline)
-        .foregroundStyle(HexTheme.textMuted)
+        .foregroundColor(HexTheme.textMuted)
         .padding(.horizontal, 4)
         .transition(.opacity)
         .accessibilityElement(children: .combine)
@@ -1021,7 +1021,7 @@ private struct OnboardingReadyPage: View {
                         OnboardingTitle(left == .nothing ? "Hex is ready" : "Almost ready")
                         subtitle
                             .font(.body)
-                            .foregroundStyle(HexTheme.textMuted)
+                            .foregroundColor(HexTheme.textMuted)
                             .multilineTextAlignment(.center)
                             .fixedSize(horizontal: false, vertical: true)
                         if left == .microphone || left == .keyboard {

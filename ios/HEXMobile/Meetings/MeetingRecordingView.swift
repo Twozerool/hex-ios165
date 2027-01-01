@@ -210,7 +210,7 @@ struct MeetingClock: View {
             .font(.system(size: size * min(scale, 1.35), weight: .light))
             .monospacedDigit()
             .tracking(-size * 0.028)
-            .contentTransition(reduceMotion ? .identity : .numericText(value: Double(seconds)))
+            .contentTransition(reduceMotion ? .identity : .numericText()))
             .animation(reduceMotion ? nil : .spring(response: 0.32, dampingFraction: 0.85), value: seconds)
             .lineLimit(1)
             .minimumScaleFactor(0.6)

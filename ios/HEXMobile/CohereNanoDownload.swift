@@ -333,7 +333,7 @@ struct CohereNanoStatus: View {
                 keyboardState: settings.keyboardState?.state
             ))
             .font(.footnote)
-            .foregroundStyle(HexTheme.textMuted)
+            .foregroundColor(HexTheme.textMuted)
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityIdentifier("multilingual-14-status")
 

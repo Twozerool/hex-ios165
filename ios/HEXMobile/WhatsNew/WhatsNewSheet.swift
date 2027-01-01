@@ -37,7 +37,7 @@ struct WhatsNewSheet: View {
             .frame(maxWidth: .infinity)
         }
         .scrollBounceBehavior(.basedOnSize)
-        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { visibleHeight = $0 }
+        .reportHeightCompat { visibleHeight = $0 }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             OnboardingPrimaryButton(title: "Continue") { dismiss() }
                 .frame(maxWidth: 500)
@@ -84,7 +84,7 @@ private struct WhatsNewItemView: View {
                     .accessibilitySortPriority(3)
                 Text(item.detail)
                     .font(.body)
-                    .foregroundStyle(HexTheme.textMuted)
+                    .foregroundColor(HexTheme.textMuted)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilitySortPriority(2)
             }

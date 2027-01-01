@@ -155,16 +155,16 @@ struct SetupStatusRow: View {
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(HexTheme.success)
                     Text("Ready")
-                        .foregroundStyle(HexTheme.textMuted)
+                        .foregroundColor(HexTheme.textMuted)
                 } else {
                     Image(systemName: "circle.dotted")
                         .font(.subheadline.weight(.medium))
-                        .foregroundStyle(HexTheme.textMuted)
+                        .foregroundColor(HexTheme.textMuted)
                     Text("Finish setup")
                         .foregroundStyle(HexTheme.textBase)
                     Image(systemName: "chevron.right")
                         .font(.caption2.weight(.semibold))
-                        .foregroundStyle(HexTheme.textMuted)
+                        .foregroundColor(HexTheme.textMuted)
                 }
             }
             .font(.subheadline.weight(.medium))
@@ -204,7 +204,7 @@ struct SetupSheet: View {
     var body: some View {
         content
             .fixedSize(horizontal: false, vertical: true)
-            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { contentHeight = $0 }
+            .reportHeightCompat { contentHeight = $0 }
             .frame(maxHeight: .infinity, alignment: .top)
             .presentationDetents([.height(contentHeight)])
             .presentationDragIndicator(.visible)
@@ -257,7 +257,7 @@ struct SetupSheet: View {
                 } label: {
                     Image(systemName: "xmark")
                         .font(.footnote.weight(.semibold))
-                        .foregroundStyle(HexTheme.textMuted)
+                        .foregroundColor(HexTheme.textMuted)
                         .frame(width: 30, height: 30)
                         .background(Color.white.opacity(0.07), in: Circle())
                         .frame(width: 44, height: 44, alignment: .trailing)
@@ -332,7 +332,7 @@ struct SetupSheet: View {
                     prompt: (checkFocused
                         ? Text("Switch to Hex with \(Image(systemName: "globe"))")
                         : Text("Tap here, then switch to Hex with \(Image(systemName: "globe"))"))
-                        .foregroundStyle(HexTheme.textMuted)
+                        .foregroundColor(HexTheme.textMuted)
                 )
                 .font(.body)
                 .foregroundStyle(HexTheme.textBase)
@@ -438,7 +438,7 @@ struct SetupSheet: View {
             if let note {
                 Text(note)
                     .font(.subheadline)
-                    .foregroundStyle(HexTheme.textMuted)
+                    .foregroundColor(HexTheme.textMuted)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.leading, 26)
             }
@@ -462,7 +462,7 @@ struct SetupSheet: View {
                         .foregroundStyle(HexTheme.success)
                 case .unconfirmed:
                     Image(systemName: "circle.dotted")
-                        .foregroundStyle(HexTheme.textMuted)
+                        .foregroundColor(HexTheme.textMuted)
                 case .todo:
                     Image(systemName: "circle")
                         .foregroundStyle(HexTheme.textFaint)
@@ -479,7 +479,7 @@ struct SetupSheet: View {
 
             Text(status)
                 .font(.subheadline)
-                .foregroundStyle(HexTheme.textMuted)
+                .foregroundColor(HexTheme.textMuted)
                 .lineLimit(1)
 
             trailing()
@@ -510,7 +510,7 @@ struct AllowPasteBanner: View {
             HStack(alignment: .top, spacing: 10) {
                 Image(systemName: "doc.on.clipboard")
                     .font(.body)
-                    .foregroundStyle(HexTheme.textMuted)
+                    .foregroundColor(HexTheme.textMuted)
                     .padding(.top, 1)
                 VStack(alignment: .leading, spacing: 3) {
                     Text("Paste without asking")
@@ -518,14 +518,14 @@ struct AllowPasteBanner: View {
                         .foregroundStyle(HexTheme.textBase)
                     Text("In Settings, choose Paste from Other Apps › Allow.")
                         .font(.footnote)
-                        .foregroundStyle(HexTheme.textMuted)
+                        .foregroundColor(HexTheme.textMuted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 4)
                 Button(action: dismiss) {
                     Image(systemName: "xmark")
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(HexTheme.textMuted)
+                        .foregroundColor(HexTheme.textMuted)
                         .frame(width: 28, height: 28)
                         .contentShape(Rectangle())
                 }

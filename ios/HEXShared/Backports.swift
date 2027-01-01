@@ -186,3 +186,61 @@ struct HexSpring {
         return cap
     }
 }
+
+
+// MARK: - Geometry measurement (backport of iOS 18 `onGeometryChange`)
+
+private struct HexViewWidthKey: PreferenceKey {
+    static let defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = nextValue() }
+}
+
+private struct HexViewHeightKey: PreferenceKey {
+    static let defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = nextValue() }
+}
+
+extension View {
+    /// Reports the view's width; iOS 18's `onGeometryChange` where available.
+    @ViewBuilder
+    func reportWidthCompat(_ action: @escaping (CGFloat) -> Void) -> some View {
+        if #available(iOS 18.0, *) {
+            onGeometryChange(for: CGFloat.self) { $0.size.width } action: action
+        } else {
+            background(GeometryReader { geo in
+                Color.clear.preference(key: HexViewWidthKey.self, value: geo.size.width)
+            })
+            .onPreferenceChange(HexViewWidthKey.self) { action($0) }
+        }
+    }
+
+    /// Reports the view's height; iOS 18's `onGeometryChange` where available.
+    @ViewBuilder
+    func reportHeightCompat(_ action: @escaping (CGFloat) -> Void) -> some View {
+        if #available(iOS 18.0, *) {
+            onGeometryChange(for: CGFloat.self) { $0.size.height } action: action
+        } else {
+            background(GeometryReader { geo in
+                Color.clear.preference(key: HexViewHeightKey.self, value: geo.size.height)
+            })
+            .onPreferenceChange(HexViewHeightKey.self) { action($0) }
+        }
+    }
+
+    /// A stand-in for iOS 18's `onScrollGeometryChange` on older systems: the closure
+    /// never fires there, so scroll-driven refinements stay at their initial value.
+    @ViewBuilder
+    func onScrollGeometryChangeCompat<Value: Equatable>(
+        for type: Value.Type,
+        _ transform: @escaping (UIScrollGeometryCompat) -> Value,
+        action: @escaping (Value, Value) -> Void
+    ) -> some View {
+        self
+    }
+}
+
+/// The bits of iOS 18's `ScrollGeometry` this app reads.
+struct UIScrollGeometryCompat {
+    var contentOffset: CGPoint
+    var contentInsets: EdgeInsets
+}

@@ -51,7 +51,7 @@ struct HexWordsRows: View {
                 Spacer(minLength: 8)
                 Image(systemName: "chevron.right")
                     .font(.subheadline.weight(.medium))
-                    .foregroundStyle(HexTheme.textMuted)
+                    .foregroundColor(HexTheme.textMuted)
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 10)
@@ -94,7 +94,7 @@ struct WordReplacementsPage: View {
     var body: some View {
         Text(String(localized: "Hex writes these instead of the words it hears, matching whole words, up to 8. Yours win over fixes Hex learned."))
             .font(.callout)
-            .foregroundStyle(HexTheme.textMuted)
+            .foregroundColor(HexTheme.textMuted)
             .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, 16)
 
@@ -106,7 +106,7 @@ struct WordReplacementsPage: View {
             HStack(spacing: 8) {
                 Text(problem.map(Self.text(for:)) ?? "")
                     .font(.subheadline)
-                    .foregroundStyle(HexTheme.textMuted)
+                    .foregroundColor(HexTheme.textMuted)
                     .lineLimit(3)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 Button(String(localized: "Add"), action: add)
@@ -138,7 +138,7 @@ struct WordReplacementsPage: View {
                         } label: {
                             Image(systemName: "xmark")
                                 .font(.caption.weight(.semibold))
-                                .foregroundStyle(HexTheme.textMuted)
+                                .foregroundColor(HexTheme.textMuted)
                                 .frame(width: 26, height: 26)
                                 .background(HexTheme.layer02, in: Circle())
                                 .frame(width: 44, height: 44)
@@ -221,7 +221,7 @@ struct WordsFilePage: View {
                     Spacer(minLength: 8)
                     Image(systemName: "chevron.right")
                         .font(.subheadline.weight(.medium))
-                        .foregroundStyle(HexTheme.textMuted)
+                        .foregroundColor(HexTheme.textMuted)
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 10)
@@ -234,7 +234,7 @@ struct WordsFilePage: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(String(localized: "Export"))
                 .font(.callout)
-                .foregroundStyle(HexTheme.textMuted)
+                .foregroundColor(HexTheme.textMuted)
                 .padding(.leading, 16)
             SettingsCard {
                 if learnedInUse {
@@ -252,7 +252,7 @@ struct WordsFilePage: View {
             }
             Text(status ?? String(localized: "Exports your Custom vocabulary terms and Word replacements as hex-words.hexwords, which Hex on a Mac, a PC, an iPhone or an Android phone can open."))
                 .font(.subheadline)
-                .foregroundStyle(HexTheme.textMuted)
+                .foregroundColor(HexTheme.textMuted)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.horizontal, 16)
         }

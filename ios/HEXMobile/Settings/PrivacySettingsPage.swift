@@ -17,7 +17,7 @@ struct PrivacySettingsPage: View {
                 Text("Everything stays on this iPhone")
                     .font(.subheadline)
             }
-            .foregroundStyle(HexTheme.textMuted)
+            .foregroundColor(HexTheme.textMuted)
             .padding(.horizontal, 16)
             .padding(.bottom, 2)
 
@@ -83,7 +83,7 @@ struct PrivacySettingsPage: View {
                 SettingsSectionHeader(title: "Feedback")
                 Text("Hex sends nothing unless you tap Send in Send feedback. The form lists exactly what goes with it. Your dictations, what you type and what Hex learned are never included.")
                     .font(.footnote)
-                    .foregroundStyle(HexTheme.textMuted)
+                    .foregroundColor(HexTheme.textMuted)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal, 16)
             }
@@ -92,7 +92,7 @@ struct PrivacySettingsPage: View {
             // update check: the model downloads (Parakeet's files, from Hugging Face).
             Text("Hex downloads its own speech models from Hugging Face; that request carries nothing about you or what you say, though Hugging Face sees your internet address, as with any website.")
                 .font(.footnote)
-                .foregroundStyle(HexTheme.textMuted)
+                .foregroundColor(HexTheme.textMuted)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.horizontal, 16)
         }

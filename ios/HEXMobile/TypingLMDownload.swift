@@ -531,7 +531,7 @@ struct SmartContextStatus: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(Self.line(eligible: eligible, state: download.state, installedBytes: installed ? bytes : nil))
                 .font(.footnote)
-                .foregroundStyle(HexTheme.textMuted)
+                .foregroundColor(HexTheme.textMuted)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("smart-context-status")
             if case .downloading(let share) = download.state {

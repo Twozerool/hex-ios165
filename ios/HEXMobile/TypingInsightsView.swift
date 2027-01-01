@@ -14,7 +14,7 @@ struct TypingInsightsView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text(summary)
                 .font(.footnote)
-                .foregroundStyle(HexTheme.textMuted)
+                .foregroundColor(HexTheme.textMuted)
 
             if !dictationFixes.isEmpty {
                 section("Dictation fixes Hex learned") {
@@ -27,7 +27,7 @@ struct TypingInsightsView: View {
                                 Spacer()
                                 Text("\(fix.count)×")
                                     .font(.footnote)
-                                    .foregroundStyle(HexTheme.textMuted)
+                                    .foregroundColor(HexTheme.textMuted)
                             }
                         }
                         .tint(HexTheme.success)
@@ -57,7 +57,7 @@ struct TypingInsightsView: View {
                                     : String(localized: "Show all (\(allTypingFixes.count))")
                             )
                             .font(.footnote.weight(.medium))
-                            .foregroundStyle(HexTheme.textMuted)
+                            .foregroundColor(HexTheme.textMuted)
                             .padding(.vertical, 2)
                             .contentShape(Rectangle())
                         }
@@ -208,7 +208,7 @@ struct TypingInsightsView: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title)
                 .font(.footnote.weight(.medium))
-                .foregroundStyle(HexTheme.textMuted)
+                .foregroundColor(HexTheme.textMuted)
             content()
         }
     }
@@ -221,7 +221,7 @@ struct TypingInsightsView: View {
             Spacer()
             Text(detail)
                 .font(.footnote)
-                .foregroundStyle(HexTheme.textMuted)
+                .foregroundColor(HexTheme.textMuted)
         }
     }
 
@@ -238,7 +238,7 @@ struct TypingInsightsView: View {
                     Spacer(minLength: 8)
                     Text("\(fix.count)×")
                         .font(.footnote)
-                        .foregroundStyle(HexTheme.textMuted)
+                        .foregroundColor(HexTheme.textMuted)
                 }
                 .frame(minHeight: 30)
                 .contentShape(Rectangle())
@@ -253,7 +253,7 @@ struct TypingInsightsView: View {
             } label: {
                 Image(systemName: "xmark")
                     .font(.caption2.weight(.semibold))
-                    .foregroundStyle(HexTheme.textMuted)
+                    .foregroundColor(HexTheme.textMuted)
                     .frame(width: 22, height: 22)
                     .background(HexTheme.layer02, in: Circle())
                     .frame(width: 30, height: 30, alignment: .trailing)
@@ -383,7 +383,7 @@ private struct TypingFixEditSheet: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title)
                 .font(.footnote.weight(.medium))
-                .foregroundStyle(HexTheme.textMuted)
+                .foregroundColor(HexTheme.textMuted)
             TextField(title, text: text)
                 .font(.body)
                 .foregroundStyle(HexTheme.textBase)

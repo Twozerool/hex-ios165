@@ -15,7 +15,7 @@ struct AcknowledgementsView: View {
                                 .foregroundStyle(HexTheme.textBase)
                             Text(entry.body)
                                 .font(.subheadline)
-                                .foregroundStyle(HexTheme.textMuted)
+                                .foregroundColor(HexTheme.textMuted)
                                 .textSelection(.enabled)
                         }
                     }

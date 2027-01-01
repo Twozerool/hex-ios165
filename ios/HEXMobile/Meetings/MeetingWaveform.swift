@@ -21,7 +21,17 @@ private struct MeetingWaveShape {
         (Int(now / pitch) + 1, max(0, Int((width - now) / pitch)))
     }
 
-    func shader(size: CGSize, scale: CGFloat, levels: [Float]) -> Shader {
+    /// The wave's fill: a Metal shader on iOS 17+, a flat ink below (16.5 has no
+    /// `Shader` as a ShapeStyle).
+    func waveFill(size: CGSize, scale: CGFloat, levels: [Float]) -> AnyShapeStyle {
+        if #available(iOS 17.0, *) {
+            return AnyShapeStyle(shader(size: size, scale: scale, levels: levels))
+        }
+        return AnyShapeStyle(MeetingInk.live.opacity(0.85))
+    }
+
+    @available(iOS 17.0, *)
+    private func shader(size: CGSize, scale: CGFloat, levels: [Float]) -> Shader {
         ShaderLibrary.default.meetingWave(
             .float2(size),
             .float4(pitch, reach, now, 1 / scale),
@@ -75,7 +85,7 @@ struct MeetingInstrument: View {
                 )
                 VStack(spacing: 0) {
                     Rectangle()
-                        .fill(wave.shader(
+                        .fill(wave.waveFill(
                             size: CGSize(width: geo.size.width, height: height), scale: scale,
                             levels: levels + [Float](repeating: 0, count: ahead)
                         ))
@@ -177,7 +187,7 @@ struct MeetingMiniWave: View {
                 fade: (width * 0.5, 1), grid: 0.07
             )
             Rectangle()
-                .fill(wave.shader(size: CGSize(width: width, height: 33), scale: scale, levels: levels))
+                .fill(wave.waveFill(size: CGSize(width: width, height: 33), scale: scale, levels: levels))
         }
         .frame(width: width, height: 33)
         .accessibilityHidden(true)
@@ -222,7 +232,7 @@ struct MeetingReadingWave: View {
                     fade: (geo.size.width * 0.16, geo.size.width * 0.16)
                 )
                 Rectangle()
-                    .fill(wave.shader(
+                    .fill(wave.waveFill(
                         size: geo.size, scale: scale,
                         levels: (0 ..< count).map { level($0, of: count, age: age) }
                     ))
@@ -269,7 +279,7 @@ struct MeetingBreathingWave: View {
                     fade: (geo.size.width * 0.36, geo.size.width * 0.36)
                 )
                 Rectangle()
-                    .fill(wave.shader(
+                    .fill(wave.waveFill(
                         size: geo.size, scale: scale,
                         levels: (0 ..< behind + ahead).map { Self.level(Double($0 - behind), time) }
                     ))

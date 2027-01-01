@@ -229,7 +229,7 @@ struct ExperimentsSettingsPage: View {
             }
             Text("Controls other apps’ audio when Hex records in the app, with the Action Button, or with Keep mic warm on. Without Keep mic warm, in-keyboard dictation may pause other audio.")
                 .font(.footnote)
-                .foregroundStyle(HexTheme.textMuted)
+                .foregroundColor(HexTheme.textMuted)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.horizontal, 16)
@@ -288,7 +288,7 @@ struct ExperimentsSettingsPage: View {
                     ? String(localized: "Use one line")
                     : String(localized: "Use 200 characters or fewer"))
                     .font(.footnote)
-                    .foregroundStyle(HexTheme.textMuted)
+                    .foregroundColor(HexTheme.textMuted)
                     .accessibilityIdentifier("signature-text-problem")
             }
         }
@@ -529,7 +529,7 @@ struct ExperimentsSettingsPage: View {
             if adaptiveTouchOn {
                 Text(adaptiveTouchStatusText)
                     .font(.footnote)
-                    .foregroundStyle(HexTheme.textMuted)
+                    .foregroundColor(HexTheme.textMuted)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 16)
                     .padding(.bottom, 10)

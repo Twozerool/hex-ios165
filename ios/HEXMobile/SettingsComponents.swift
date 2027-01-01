@@ -111,7 +111,7 @@ struct SettingsSectionHeader: View {
     var body: some View {
         Text(title)
             .font(.subheadline.weight(.medium))
-            .foregroundStyle(HexTheme.textMuted)
+            .foregroundColor(HexTheme.textMuted)
             .padding(.leading, 16)
             .padding(.top, 12)
     }
@@ -142,7 +142,7 @@ struct SettingsRowLabel: View {
             if let detail {
                 Text(detail)
                     .font(.footnote)
-                    .foregroundStyle(HexTheme.textMuted)
+                    .foregroundColor(HexTheme.textMuted)
                     .settingsRowDetail()
             }
         }
@@ -180,7 +180,7 @@ struct SettingsLinkLabel: View {
             if let icon {
                 Image(systemName: icon)
                     .font(.body)
-                    .foregroundStyle(HexTheme.textMuted)
+                    .foregroundColor(HexTheme.textMuted)
                     .frame(width: iconWidth)
             }
             Text(title)
@@ -189,7 +189,7 @@ struct SettingsLinkLabel: View {
             Spacer(minLength: 8)
             Image(systemName: trailingIcon)
                 .font(.subheadline.weight(.medium))
-                .foregroundStyle(HexTheme.textMuted)
+                .foregroundColor(HexTheme.textMuted)
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
@@ -207,11 +207,11 @@ struct SettingsMenuValue: View {
         HStack(spacing: 5) {
             Text(value)
                 .font(.body)
-                .foregroundStyle(HexTheme.textMuted)
+                .foregroundColor(HexTheme.textMuted)
                 .lineLimit(dynamicTypeSize.isAccessibilitySize ? 2 : 1)
             Image(systemName: "chevron.up.chevron.down")
                 .font(.caption.weight(.medium))
-                .foregroundStyle(HexTheme.textMuted)
+                .foregroundColor(HexTheme.textMuted)
         }
         .padding(.vertical, 6)
         .contentShape(Rectangle())

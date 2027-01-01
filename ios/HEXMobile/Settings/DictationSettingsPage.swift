@@ -244,7 +244,7 @@ struct DictationSettingsPage: View {
 
                     Text("English cleanup runs in the Hex app; in the keyboard, the smaller rules run.")
                         .font(.footnote)
-                        .foregroundStyle(HexTheme.textMuted)
+                        .foregroundColor(HexTheme.textMuted)
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.horizontal, 16)
                         .padding(.bottom, 12)
@@ -342,7 +342,7 @@ struct DictationSettingsPage: View {
                         // lines.
                         Text("A duration warms the mic when you open Hex, so keyboard dictation starts at once and your music keeps playing. Shows iOS’s orange mic indicator while active.")
                             .font(.footnote)
-                            .foregroundStyle(HexTheme.textMuted)
+                            .foregroundColor(HexTheme.textMuted)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     .padding(.horizontal, 16)

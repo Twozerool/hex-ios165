@@ -185,7 +185,7 @@ struct HexWordsReviewSheet: View {
     private func note(_ text: String) -> some View {
         Text(verbatim: text)
             .font(.callout)
-            .foregroundStyle(HexTheme.textMuted)
+            .foregroundColor(HexTheme.textMuted)
             .lineLimit(3)
     }
 
@@ -222,7 +222,7 @@ struct HexWordsReviewSheet: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
                 .font(.callout)
-                .foregroundStyle(HexTheme.textMuted)
+                .foregroundColor(HexTheme.textMuted)
                 .padding(.leading, 16)
             SettingsCard { content() }
         }
@@ -236,11 +236,11 @@ struct HexWordsReviewSheet: View {
                 .lineLimit(2)
             Text(verbatim: String(localized: "Yours: \(HexWordsText.display(clash.yours))"))
                 .font(.subheadline)
-                .foregroundStyle(HexTheme.textMuted)
+                .foregroundColor(HexTheme.textMuted)
                 .lineLimit(3)
             Text(verbatim: String(localized: "This file: \(HexWordsText.display(clash.theirs))"))
                 .font(.subheadline)
-                .foregroundStyle(HexTheme.textMuted)
+                .foregroundColor(HexTheme.textMuted)
                 .lineLimit(3)
             SettingsSegments(
                 items: [false, true],

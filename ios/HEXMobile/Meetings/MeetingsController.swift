@@ -80,10 +80,15 @@ final class MeetingsController: ObservableObject {
         // iOS 16.5 port: the view layer observes this controller (`@ObservedObject`), and the
         // recorder, diarizer and sync folder are plain lets on it. Bubble their changes up, so
         // a view reading `controller.diarizer.state` re-renders when the diarizer moves.
-        for childWillChange in [recorder.objectWillChange, diarizer.objectWillChange, sync.objectWillChange] {
-            childWillChange
+        let bubbling: [AnyPublisher<Void, Never>] = [
+            recorder.objectWillChange.eraseToAnyPublisher(),
+            self.diarizer.objectWillChange.eraseToAnyPublisher(),
+            self.sync.objectWillChange.eraseToAnyPublisher(),
+        ]
+        for child in bubbling {
+            child
                 .receive(on: RunLoop.main)
-                .sink(receiveValue: { [weak self] _ in self?.objectWillChange.send() })
+                .sink { [weak self] _ in self?.objectWillChange.send() }
                 .store(in: &childObservation)
         }
     }
@@ -98,7 +103,10 @@ final class MeetingsController: ObservableObject {
                 let output = try await MeetingTranscriber { try await engine.transcribeTimed($0) }.run(audio, progress: progress)
                 return (output, await engine.languageIdentifier)
             },
-            label: { try await MeetingDiarizer.turns(in: $0, progress: $1) }
+            label: {
+                guard #available(iOS 17.0, *) else { return [] }
+                return try await MeetingDiarizer.turns(in: $0, progress: $1)
+            }
         )
     }
 

@@ -30,7 +30,7 @@ struct DictationLanguageRow: View {
                     if dictation.dictationLanguage == nil, let detail = followsKeyboard ?? automaticName {
                         Text(detail)
                             .font(.footnote)
-                            .foregroundStyle(HexTheme.textMuted)
+                            .foregroundColor(HexTheme.textMuted)
                             .lineLimit(followsKeyboard == nil ? 1 : 2)
                             .settingsRowDetail()
                     }
@@ -86,7 +86,7 @@ struct DictationLanguageRow: View {
             if listsOnDeviceLanguages {
                 Text("To add a language, turn on its keyboard and dictation in Settings › General › Keyboard.")
                     .font(.footnote)
-                    .foregroundStyle(HexTheme.textMuted)
+                    .foregroundColor(HexTheme.textMuted)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 16)
@@ -203,13 +203,13 @@ struct KeyboardLanguagesRow: View {
                             .foregroundStyle(HexTheme.textBase)
                         Text(summary)
                             .font(.footnote)
-                            .foregroundStyle(HexTheme.textMuted)
+                            .foregroundColor(HexTheme.textMuted)
                             .lineLimit(1)
                     }
                     Spacer(minLength: 8)
                     Image(systemName: "chevron.right")
                         .font(.subheadline.weight(.medium))
-                        .foregroundStyle(HexTheme.textMuted)
+                        .foregroundColor(HexTheme.textMuted)
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 10)
@@ -273,7 +273,7 @@ struct KeyboardLanguagesPage: View {
                     if chosen.count > 1 {
                         Text("Slide the space bar to switch. Hold it first to move the cursor.")
                             .font(.footnote)
-                            .foregroundStyle(HexTheme.textMuted)
+                            .foregroundColor(HexTheme.textMuted)
                     }
                 }
             }
@@ -288,7 +288,7 @@ struct KeyboardLanguagesPage: View {
                 } footer: {
                     Text("Accents and autocorrect still follow the language.")
                         .font(.footnote)
-                        .foregroundStyle(HexTheme.textMuted)
+                        .foregroundColor(HexTheme.textMuted)
                 }
             }
 
@@ -321,7 +321,7 @@ struct KeyboardLanguagesPage: View {
                                 .foregroundStyle(HexTheme.textBase)
                             Text("Dictate in the keyboard's language")
                                 .font(.footnote)
-                                .foregroundStyle(HexTheme.textMuted)
+                                .foregroundColor(HexTheme.textMuted)
                         }
                     }
                     .tint(HexTheme.success)
@@ -331,7 +331,6 @@ struct KeyboardLanguagesPage: View {
         }
         // Always in edit mode, so the chosen languages show their drag handles.
         .environment(\.editMode, .constant(.active))
-        .listSectionSpacing(12)
         .scrollContentBackground(.hidden)
         .background(HexTheme.bgDeep.ignoresSafeArea())
         .navigationTitle("Languages")
@@ -438,7 +437,7 @@ private struct LanguageChoiceRow: View {
                     if let detail {
                         Text(detail)
                             .font(.footnote)
-                            .foregroundStyle(HexTheme.textMuted)
+                            .foregroundColor(HexTheme.textMuted)
                             .lineLimit(1)
                     }
                 }
@@ -461,7 +460,7 @@ private struct LanguageSectionHeader: View {
     var body: some View {
         Text(title)
             .font(.subheadline.weight(.medium))
-            .foregroundStyle(HexTheme.textMuted)
+            .foregroundColor(HexTheme.textMuted)
             .textCase(nil)
     }
 }
@@ -485,11 +484,11 @@ private struct LanguageMenuValue: View {
         HStack(spacing: 5) {
             Text(value)
                 .font(.body)
-                .foregroundStyle(HexTheme.textMuted)
+                .foregroundColor(HexTheme.textMuted)
                 .lineLimit(dynamicTypeSize.isAccessibilitySize ? 2 : 1)
             Image(systemName: "chevron.up.chevron.down")
                 .font(.caption.weight(.medium))
-                .foregroundStyle(HexTheme.textMuted)
+                .foregroundColor(HexTheme.textMuted)
         }
         .padding(.vertical, 6)
         .contentShape(Rectangle())

@@ -25,7 +25,6 @@ struct MeetingSpeakerOverview: View {
                 .padding(.horizontal, MeetingMetric.margin)
             }
             .scrollIndicators(.hidden)
-            .scrollClipDisabled()
             .padding(.horizontal, -MeetingMetric.margin)
         }
     }
