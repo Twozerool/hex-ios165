@@ -105,7 +105,12 @@ extension TypingLogTraits {
         smartQuotes = Self.name(traits.smartQuotesType ?? .default)
         smartDashes = Self.name(traits.smartDashesType ?? .default)
         smartInsertDelete = Self.name(traits.smartInsertDeleteType ?? .default)
-        inlinePrediction = Self.name(traits.inlinePredictionType ?? .default)
+        if #available(iOS 17.0, *) {
+            inlinePrediction = Self.name(traits.inlinePredictionType ?? .default)
+        } else {
+            // iOS 16 has no inline prediction trait; nothing to log.
+            inlinePrediction = "default"
+        }
         keyboardAppearance = Self.name(traits.keyboardAppearance ?? .default)
         textContentType = traits.textContentType??.rawValue
         isSecure = traits.isSecureTextEntry ?? false
@@ -226,6 +231,7 @@ extension TypingLogTraits {
         }
     }
 
+    @available(iOS 17.0, *)
     static func name(_ type: UITextInlinePredictionType) -> String {
         switch type {
         case .default: "default"
@@ -248,12 +254,18 @@ extension TypingLogTraits {
 /// Fields nothing is logged in. iOS never shows a third-party keyboard in a secure field,
 /// but a field can still ask for a password, a code, or a card number without being secure.
 nonisolated enum TypingLogPrivacy {
-    static let skippedContentTypes: Set<UITextContentType> = [
-        .password, .newPassword, .oneTimeCode,
-        .creditCardNumber, .creditCardSecurityCode, .creditCardType,
-        .creditCardExpiration, .creditCardExpirationMonth, .creditCardExpirationYear,
-        .creditCardName, .creditCardGivenName, .creditCardMiddleName, .creditCardFamilyName,
-    ]
+    static let skippedContentTypes: Set<UITextContentType> = {
+        var types: Set<UITextContentType> = [
+            .password, .newPassword, .oneTimeCode,
+            .creditCardNumber, .creditCardType,
+            .creditCardExpiration, .creditCardExpirationMonth, .creditCardExpirationYear,
+            .creditCardName, .creditCardGivenName, .creditCardMiddleName, .creditCardFamilyName,
+        ]
+        if #available(iOS 17.0, *) {
+            types.insert(.creditCardSecurityCode)
+        }
+        return types
+    }()
 
     static func skipReason(isSecure: Bool, textContentType: UITextContentType?) -> String? {
         if isSecure { return "secureTextEntry" }

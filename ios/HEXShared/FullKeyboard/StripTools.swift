@@ -23,8 +23,8 @@ enum StripTool: String, CaseIterable {
 /// Every value comes from one spring's progress, sampled into keyframes the render server plays,
 /// so a busy main thread doesn't drop a frame of it.
 struct StripToolsMotion {
-    static let open = Spring(duration: 0.21, bounce: 0)
-    static let close = Spring(duration: 0.16, bounce: 0)
+    static let open = HexSpring(duration: 0.21, bounce: 0)
+    static let close = HexSpring(duration: 0.16, bounce: 0)
     /// Turning back midway: how long what showed takes to join the new direction's curve.
     private static let join: TimeInterval = 0.08
 

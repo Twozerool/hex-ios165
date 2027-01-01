@@ -431,12 +431,11 @@ final class HexKeyRecordingPanel: UIView {
         HexAnimate.spring(
             duration: StripMotion.settle,
             delay: (toSpinner ? 0.06 : 0) * MotionDebug.slow,
+            animations: changes,
             completion: { _ in
                 if !toSpinner, !self.showsSpinner { self.doneSpinner.stopAnimating() }
             }
-        ) {
-            changes()
-        }
+        )
     }
 
     private func applyPalette() {

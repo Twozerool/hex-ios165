@@ -274,6 +274,10 @@ nonisolated enum TranslationOutcome: Equatable, Sendable {
 /// Availability of Apple's translation for a language pair: Hex's own mirror of
 /// `LanguageAvailability.Status`, which is iOS 18+ and the app runs on iOS 16.5.
 enum TranslationPairStatus: Equatable, Sendable {
+    case installed
+    case supported
+    case unsupported
+
     /// Apple's own answer for the pair, iOS 18+.
     @MainActor
     @available(iOS 18.0, *)
@@ -307,7 +311,7 @@ nonisolated struct TranslationEngine: Sendable {
     @available(iOS 26.0, *)
     static var apple: TranslationEngine {
         TranslationEngine(
-            status: { source, target in await TranslationPairStatus(of: source, target) },
+            status: { source, target in await TranslationPairStatus.of(source, target) },
             translate: { text, source, target in
                 // A new session for every translation, never one kept: a session whose
                 // translation service went away (the keyboard or Hex suspended, the service

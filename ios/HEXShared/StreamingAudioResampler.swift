@@ -4,6 +4,17 @@ import AVFAudio
 import Darwin
 import Foundation
 
+/// The one buffer the converter may pull once, wrapped so it can be captured in the
+/// converter's `@Sendable` input block. The converter pulls serially, so the flag is safe.
+final class MonoInputFeed: @unchecked Sendable {
+    let buffer: AVAudioPCMBuffer
+    var consumed = false
+
+    init(buffer: AVAudioPCMBuffer) {
+        self.buffer = buffer
+    }
+}
+
 nonisolated enum StreamingAudioResamplerError: Error, LocalizedError, Equatable {
     case invalidFormat
     case converterUnavailable
@@ -310,12 +321,14 @@ nonisolated final class StreamingAudioResampler {
         }
         inputBuffer.frameLength = AVAudioFrameCount(frames)
         hasFedFrames = true
-        var consumedInput = false
+        // The converter's input block is @Sendable: hand it a box instead of a
+        // mutable local and the non-Sendable buffer directly.
+        let feed = MonoInputFeed(buffer: inputBuffer)
         try runConverter(stopOnInputRanDry: true, emitFloats: emitFloats) { _, outStatus in
-            if !consumedInput {
-                consumedInput = true
+            if !feed.consumed {
+                feed.consumed = true
                 outStatus.pointee = .haveData
-                return inputBuffer
+                return feed.buffer
             }
             outStatus.pointee = .noDataNow
             return nil
@@ -325,7 +338,7 @@ nonisolated final class StreamingAudioResampler {
     private func runConverter(
         stopOnInputRanDry: Bool,
         emitFloats: (UnsafeBufferPointer<Float>) throws -> Void,
-        inputBlock: AVAudioConverterInputBlock
+        inputBlock: @escaping AVAudioConverterInputBlock
     ) throws {
         guard let converter, let outputBuffer else {
             throw StreamingAudioResamplerError.invalidFormat
