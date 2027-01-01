@@ -78,18 +78,18 @@ final class DictationController: ObservableObject {
     @Published var modelPrepGeneration: UInt64 = 0
     /// The preparation now running, cancelled when a newer one replaces it.
     var preparationTask: Task<Void, Never>?
-    private @Published var meterTask: Task<Void, Never>?
-    private @Published var transcriptionTask: Task<Void, Never>?
-    private @Published var keyboardSessionTask: Task<Void, Never>?
+    @Published private var meterTask: Task<Void, Never>?
+    @Published private var transcriptionTask: Task<Void, Never>?
+    @Published private var keyboardSessionTask: Task<Void, Never>?
 
-    private @Published var lastKeyboardCommandID: String?
+    @Published private var lastKeyboardCommandID: String?
     @Published var lastHandledLaunchJobID: String?
     @Published private(set) var modelState: ModelState = .required
     @Published private(set) var capture: Capture = .idle
     @Published private(set) var warmSession: Session = .cold
-    private @Published var fixturePhase: Phase?
-    private @Published var keyboardResult: KeyboardResult?
-    private @Published var keyboardMessage: TimedMessage?
+    @Published private var fixturePhase: Phase?
+    @Published private var keyboardResult: KeyboardResult?
+    @Published private var keyboardMessage: TimedMessage?
     @Published var pendingHandoff: PendingKeyboardHandoff?
     private var keepaliveBackoff = KeepaliveBackoff()
 
@@ -157,7 +157,7 @@ final class DictationController: ObservableObject {
     /// The keyboard's language Automatic followed when the model was last asked for
     /// (`LanguageSettings.keyboardDictationLanguage`), so a switch on the space bar prepares
     /// the new one.
-    private @Published var followedKeyboardLanguage: String?
+    @Published private var followedKeyboardLanguage: String?
     /// A language change made while busy, applied once the dictation in flight is done.
     @Published var pendingLanguagePreparation = false
     /// Said once Automatic moved on from a language this iPhone can't dictate yet
