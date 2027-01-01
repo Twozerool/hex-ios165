@@ -7,8 +7,7 @@ options:
   xcodeVersion: "2660"
 packages:
   FluidAudio:
-    source:
-      path: Vendor/FluidAudio
+    path: Vendor/FluidAudio
 settings:
   base:
     DEVELOPMENT_TEAM: 5NZ4Q7NXJ4
