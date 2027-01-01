@@ -294,9 +294,9 @@ final class TypingLMDownload: ObservableObject {
         case failed(String)
     }
 
-    private(set) @Published var state = State.idle
+    @Published private(set) var state = State.idle
     /// Bumped when what is on the iPhone changed, so the page reads it again.
-    private(set) @Published var revision = 0
+    @Published private(set) var revision = 0
     private var task: Task<Void, Never>?
     private var runGeneration = 0
     private var startedAutomatically = false

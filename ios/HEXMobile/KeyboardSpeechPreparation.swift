@@ -25,14 +25,14 @@ final class KeyboardSpeechPreparation: ObservableObject {
         case failed(String)
     }
 
-    private(set) @Published var state: State = OnboardingFixture.isSnapshot ? .ready : .checking {
+    @Published private(set) var state: State = OnboardingFixture.isSnapshot ? .ready : .checking {
         didSet {
             if case .downloading = state { downloads = true }
         }
     }
     /// Whether it downloaded the keyboard's model, so a model already in place (or the handoff
     /// to Hex) doesn't count as half of onboarding's progress.
-    private(set) @Published var downloads = false
+    @Published private(set) var downloads = false
     private var task: Task<Void, Never>?
     /// Which check is current; one a retry replaced changes nothing when it answers late.
     private var generation = 0

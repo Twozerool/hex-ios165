@@ -17,14 +17,14 @@ final class KeyboardSetupMonitor: ObservableObject {
     private let observers = NotificationObservers()
 
     /// nil when iOS doesn't say which keyboards are enabled.
-    private(set) @Published var keyboardAdded: Bool?
-    private(set) @Published var fullAccess = KeyboardFullAccess.unconfirmed
-    private(set) @Published var microphone = AVAudioSession.sharedInstance().recordPermission
+    @Published private(set) var keyboardAdded: Bool?
+    @Published private(set) var fullAccess = KeyboardFullAccess.unconfirmed
+    @Published private(set) var microphone = AVAudioSession.sharedInstance().recordPermission
     /// True once the keyboard has seen iOS ask Allow Paste (or refuse a read), and false
     /// again once a cross-app paste succeeds silently or the user dismisses the card.
-    private(set) @Published var needsAllowPasteSetting = false
+    @Published private(set) var needsAllowPasteSetting = false
     /// When Hex last came to the foreground (KeyboardFullAccess.resolve).
-    private(set) @Published var activeSince: TimeInterval
+    @Published private(set) var activeSince: TimeInterval
 
     @Published var fullAccessOn: Bool { fullAccess == .on }
 

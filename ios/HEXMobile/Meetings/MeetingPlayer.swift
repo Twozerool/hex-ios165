@@ -7,11 +7,11 @@ import SwiftUI
 @MainActor
 @Observable
 final class MeetingPlayer: ObservableObject {
-    private(set) @Published var isPlaying = false
+    @Published private(set) var isPlaying = false
     /// Seconds into the recording.
-    private(set) @Published var time: TimeInterval = 0
+    @Published private(set) var time: TimeInterval = 0
     /// Something has been played or picked, so there is a place to show.
-    private(set) @Published var hasPlace = false
+    @Published private(set) var hasPlace = false
     private var audio: AVAudioPlayer?
     private var ticking: Task<Void, Never>?
     private var watching: [Task<Void, Never>] = []

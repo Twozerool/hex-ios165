@@ -142,7 +142,7 @@ final class MeetingDiarizerStore: ObservableObject {
         var installedBytes: () -> Int64 = { KeyboardParakeetDownload.bytesOnDisk(MeetingDiarizerModel.directory) }
     }
 
-    private(set) @Published var state: State
+    @Published private(set) var state: State
     private let runner: Runner
     private var task: Task<Void, Never>?
     private var generation = 0

@@ -68,7 +68,7 @@ final class MeetingsDirector: ObservableObject {
     @Published var typed = ""
     /// A finished meeting shows its notes instead of its transcript.
     @Published var showsNotes = MeetingsFixture.scene == "detail-notes"
-    private(set) @Published var touch: CGPoint?
+    @Published private(set) var touch: CGPoint?
     fileprivate var targets: [String: NSHashTable<UIView>] = [:]
     private var started = false
 

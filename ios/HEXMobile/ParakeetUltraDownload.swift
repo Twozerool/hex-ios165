@@ -33,7 +33,7 @@ final class ParakeetUltraDownload: ObservableObject {
         case waitingForWiFi(Int64)
     }
 
-    private(set) @Published var state = State.idle
+    @Published private(set) var state = State.idle
     /// Called once every file is on disk.
     var onDownloaded: (@MainActor () -> Void)?
     /// Whether it may download now: on Wi-Fi, or after Use mobile data

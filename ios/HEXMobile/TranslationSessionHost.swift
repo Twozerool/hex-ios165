@@ -15,7 +15,7 @@ final class TranslationSessionHost: ObservableObject {
 
     static let wait: Duration = .seconds(10)
 
-    private(set) @Published var configuration: TranslationSession.Configuration?
+    @Published private(set) var configuration: TranslationSession.Configuration?
     /// Texts waiting for a session, in order.
     private var queue: [(id: UUID, text: String)] = []
     /// Every translation not answered yet, queued or in a session.

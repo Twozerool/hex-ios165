@@ -20,9 +20,9 @@ final class SpeechModelDownloadNetwork: ObservableObject {
     static let cellularLaunchArgument = "--simulate-cellular"
 
     /// Whether the connection is one to download on by itself; nil until the monitor says.
-    private(set) @Published var isUnmetered: Bool?
+    @Published private(set) var isUnmetered: Bool?
     /// The model whose download may use mobile data (`SpeechModelChoice.rawValue`).
-    private(set) @Published var mobileDataModel: String?
+    @Published private(set) var mobileDataModel: String?
     private let defaults: UserDefaults?
     private let watchesConnection: Bool
     private var monitor: NWPathMonitor?
@@ -123,7 +123,7 @@ final class KeyboardParakeetDownload: ObservableObject {
         case needsSpace
     }
 
-    private(set) @Published var state = State.idle
+    @Published private(set) var state = State.idle
     private var task: Task<Void, Never>?
     private var watching = false
 

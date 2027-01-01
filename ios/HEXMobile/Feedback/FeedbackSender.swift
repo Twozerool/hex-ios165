@@ -8,8 +8,8 @@ import os
 @Observable
 final class FeedbackSender: ObservableObject {
     /// 0…1 while the body uploads.
-    private(set) @Published var progress: Double = 0
-    private(set) @Published var attempt = 0
+    @Published private(set) var progress: Double = 0
+    @Published private(set) var attempt = 0
     private let log = Logger(subsystem: "anomaly.hex.mobile", category: "feedback")
 
     func send(_ request: FeedbackRequest, key: String) async -> FeedbackOutcome {

@@ -89,10 +89,10 @@ final class MeetingSyncFolder: ObservableObject {
     static let nameKey = "meetings.sync.name"
     static let lastSyncedKey = "meetings.sync.last"
 
-    private(set) @Published var state = State.idle
+    @Published private(set) var state = State.idle
     /// The picked folder's name, nil without one.
-    private(set) @Published var name: String?
-    private(set) @Published var lastSynced: Date?
+    @Published private(set) var name: String?
+    @Published private(set) var lastSynced: Date?
     typealias Writer = @Sendable ([MeetingExport], Data) async -> Outcome
 
     private let defaults: UserDefaults

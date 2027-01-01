@@ -84,9 +84,9 @@ final class DictationController: ObservableObject {
 
     private @Published var lastKeyboardCommandID: String?
     @Published var lastHandledLaunchJobID: String?
-    private(set) @Published var modelState: ModelState = .required
-    private(set) @Published var capture: Capture = .idle
-    private(set) @Published var warmSession: Session = .cold
+    @Published private(set) var modelState: ModelState = .required
+    @Published private(set) var capture: Capture = .idle
+    @Published private(set) var warmSession: Session = .cold
     private @Published var fixturePhase: Phase?
     private @Published var keyboardResult: KeyboardResult?
     private @Published var keyboardMessage: TimedMessage?
@@ -125,7 +125,7 @@ final class DictationController: ObservableObject {
     var audioLevel: Float = 0
     var loudnessDB: Float = -120
     private var rawRecordingDuration: TimeInterval = 0
-    private(set) @Published var recordingWholeSeconds: Int = 0
+    @Published private(set) var recordingWholeSeconds: Int = 0
     var recordingDuration: TimeInterval {
         get { rawRecordingDuration }
         set {
@@ -139,13 +139,13 @@ final class DictationController: ObservableObject {
     @Published var copied = false
     @Published var keyboardSessionEnabled: Bool { warmSession.isWarm }
     private var rawKeyboardSessionRemaining: TimeInterval = 0
-    private(set) @Published var keyboardSessionDisplayRemaining = "0:00"
+    @Published private(set) var keyboardSessionDisplayRemaining = "0:00"
     @Published var keyboardSessionRemaining: TimeInterval { rawKeyboardSessionRemaining }
     private var lastPublishedSnapshotSignature: String?
     private var lastPublishedSnapshotAt: TimeInterval = -100
     @Published var warmDuration: WarmSessionDuration
-    private(set) @Published var style: DictationStyle
-    private(set) @Published var microphone: MicrophoneChoice
+    @Published private(set) var style: DictationStyle
+    @Published private(set) var microphone: MicrophoneChoice
     @Published var handoffNotice: String?
     @Published var engine: DictationEngine = .undecided
     @Published var engineName: String { engine.displayName }
@@ -153,7 +153,7 @@ final class DictationController: ObservableObject {
     /// The BCP 47 identifier of `transcriptionLanguage`, for the steps that depend on it.
     @Published var transcriptionLanguageID = "en-US"
     /// Settings › Dictation language: a BCP 47 identifier, or nil for Automatic.
-    private(set) @Published var dictationLanguage: String?
+    @Published private(set) var dictationLanguage: String?
     /// The keyboard's language Automatic followed when the model was last asked for
     /// (`LanguageSettings.keyboardDictationLanguage`), so a switch on the space bar prepares
     /// the new one.

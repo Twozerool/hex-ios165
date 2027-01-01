@@ -18,12 +18,12 @@ final class CleanupV3Download: ObservableObject {
 
     /// Whether the connection is one a background download may use: Wi-Fi, not a personal hotspot
     /// or Low Data Mode. nil until the monitor's first report.
-    private(set) @Published var unmetered: Bool?
+    @Published private(set) var unmetered: Bool?
 
     @Published var isInstalled: Bool { CleanupV3Engine.shared.isInstalled }
 
     /// The opt-in, kept in the App Group and mirrored here so the row reads it at once.
-    private(set) @Published var allowsCellular = CleanupTaggerSettings().allowCellularDownload
+    @Published private(set) var allowsCellular = CleanupTaggerSettings().allowCellularDownload
 
     private var watching = false
     private var monitor: NWPathMonitor?

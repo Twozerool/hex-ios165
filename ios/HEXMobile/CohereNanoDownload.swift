@@ -25,8 +25,8 @@ final class CohereNanoDownload: ObservableObject {
         case failed(String)
     }
 
-    private(set) @Published var state = State.idle
-    private(set) @Published var revision = 0
+    @Published private(set) var state = State.idle
+    @Published private(set) var revision = 0
     var onInstalled: (@MainActor () -> Void)?
     private var task: Task<Void, Never>?
     private var runGeneration = 0

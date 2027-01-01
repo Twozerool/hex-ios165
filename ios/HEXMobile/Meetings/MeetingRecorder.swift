@@ -50,9 +50,9 @@ final class MeetingRecorder: ObservableObject {
         case paused(Pause)
     }
 
-    private(set) @Published var state = State.idle
+    @Published private(set) var state = State.idle
     /// Whole seconds recorded, pauses left out.
-    private(set) @Published var seconds = 0
+    @Published private(set) var seconds = 0
     /// Why it stopped by itself, such as a full iPhone.
     var onFailure: ((Error) -> Void)?
     var onStateChange: (() -> Void)?

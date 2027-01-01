@@ -27,14 +27,14 @@ final class MeetingsController: ObservableObject {
         var label: @Sendable (_ audio: URL, _ progress: @escaping @Sendable (Double) -> Void) async throws -> [MeetingVoiceTurn]
     }
 
-    private(set) @Published var meetings: [Meeting] = []
+    @Published private(set) var meetings: [Meeting] = []
     /// The meeting being recorded or paused.
-    private(set) @Published var activeID: String?
-    private(set) @Published var stages: [String: Stage] = [:]
+    @Published private(set) var activeID: String?
+    @Published private(set) var stages: [String: Stage] = [:]
     /// Why the last thing asked of a meeting didn't work, by meeting; the list's own under "".
-    private(set) @Published var problems: [String: String] = [:]
+    @Published private(set) var problems: [String: String] = [:]
     /// Screens something other than a tap on a row asked for; Home goes there and clears it.
-    private(set) @Published var requestedPath: [MeetingRoute]?
+    @Published private(set) var requestedPath: [MeetingRoute]?
     let recorder: MeetingRecorder
     let diarizer: MeetingDiarizerStore
     let sync: MeetingSyncFolder
