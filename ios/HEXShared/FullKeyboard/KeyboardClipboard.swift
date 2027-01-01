@@ -163,11 +163,14 @@ struct KeyboardClipboardTracker {
         fieldIsEmpty: Bool,
         hasFullAccess: Bool,
         canSwitchKeyboard: Bool = true,
-        appleKeyboardRoute: (_ numberPad: Bool) -> KeyboardInputModes.Route? = { KeyboardInputModes.route(numberPad: $0) },
+        appleKeyboardRoute: ((_ numberPad: Bool) -> KeyboardInputModes.Route?)? = nil,
         pasteboard: UIPasteboard = .general,
         now: Date = Date()
     ) -> KeyboardClipboardOffer? {
         guard fieldIsEmpty else { return nil }
+        let appleKeyboardRoute: (Bool) -> KeyboardInputModes.Route? = appleKeyboardRoute ?? { numberPad in
+            KeyboardInputModes.route(numberPad: numberPad)
+        }
         // Without Full Access a keyboard can't use the clipboard at all.
         let fresh = hasFullAccess && hasFreshCopy(pasteboard: pasteboard, now: now)
         if Self.expectsCode(textContentType: textContentType, keyboardType: keyboardType, autocorrectionType: autocorrectionType),

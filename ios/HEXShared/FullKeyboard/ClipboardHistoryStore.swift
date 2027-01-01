@@ -160,11 +160,11 @@ final class ClipboardHistoryStore {
 
     init(
         fileURL: URL? = ClipboardHistoryStore.defaultFileURL,
-        settings: ClipboardHistorySettings = ClipboardHistorySettings(),
+        settings: ClipboardHistorySettings? = nil,
         writesSynchronously: Bool = false
     ) {
         self.fileURL = fileURL
-        self.settings = settings
+        self.settings = settings ?? ClipboardHistorySettings()
         self.writesSynchronously = writesSynchronously
     }
 
