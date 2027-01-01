@@ -491,14 +491,24 @@ final class KeyboardParakeet {
     }
 
     nonisolated private static var hasNeuralEngine: Bool {
-        MLModel.availableComputeDevices.contains { device in
+        if #unavailable(iOS 17.0) {
+            // iOS 16 can't ask for compute devices; assume no ANE and let the model
+            // run wherever CoreML puts it.
+            return false
+        }
+        return MLModel.availableComputeDevices.contains { device in
             if case .neuralEngine = device { return true }
             return false
         }
     }
 
     /// Whether Core ML puts most of the encoder's work on the Neural Engine.
-    nonisolated private static func plansNeuralEngine(_ choice: Choice) async -> Bool {
+    nonisolated private static func plansNeuralEngine(_ model: Choice) async -> Bool {
+        if #unavailable(iOS 17.4) {
+            // iOS 16/17.0-17.3 can't load a compute plan; skip the check and let the
+            // model pick its own compute units.
+            return false
+        }
         let configuration = AsrModels.defaultConfiguration()
         configuration.computeUnits = .cpuAndNeuralEngine
         guard let plan = try? await MLComputePlan.load(

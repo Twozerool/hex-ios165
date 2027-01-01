@@ -272,11 +272,14 @@ nonisolated enum TranslationOutcome: Equatable, Sendable {
 /// Apple's Translation framework behind a seam tests stand in for: whether a pair's languages
 /// are on the iPhone, and one translation.
 /// Availability of Apple's translation for a language pair: Hex's own mirror of
-/// `LanguageAvailability.Status`, which is iOS 17.4+ and the app runs on iOS 16.5.
+/// `LanguageAvailability.Status`, which is iOS 18+ and the app runs on iOS 16.5.
 enum TranslationPairStatus: Equatable, Sendable {
-    case installed
-    case supported
-    case unsupported
+    /// Apple's own answer for the pair, iOS 18+.
+    @MainActor
+    @available(iOS 18.0, *)
+    static func `of`(_ source: Locale.Language, _ target: Locale.Language) async -> TranslationPairStatus {
+        await TranslationEngine.pairStatus(of: LanguageAvailability().status(from: source, to: target))
+    }
 }
 
 nonisolated struct TranslationEngine: Sendable {
@@ -286,6 +289,7 @@ nonisolated struct TranslationEngine: Sendable {
     /// Before iOS 26, the session Hex's window hosts (`TranslationSessionHost`), while it does;
     /// nil in the keyboard, which doesn't translate before iOS 26.
     @MainActor
+    @available(iOS 18.0, *)
     static func pairStatus(of status: LanguageAvailability.Status) -> TranslationPairStatus {
         switch status {
         case .installed: .installed
@@ -303,7 +307,7 @@ nonisolated struct TranslationEngine: Sendable {
     @available(iOS 26.0, *)
     static var apple: TranslationEngine {
         TranslationEngine(
-            status: { source, target in await Self.pairStatus(of: LanguageAvailability().status(from: source, to: target)) },
+            status: { source, target in await TranslationPairStatus(of: source, target) },
             translate: { text, source, target in
                 // A new session for every translation, never one kept: a session whose
                 // translation service went away (the keyboard or Hex suspended, the service
@@ -374,7 +378,8 @@ enum DictationTranslator {
     static func reason(for error: any Error) -> TranslationFailure.Reason {
         if error is TranslationEngine.NoSession { return .needsHexOpen }
         if #available(iOS 26.0, *), TranslationError.notInstalled ~= error { return .notDownloaded }
-        if TranslationError.unsupportedSourceLanguage ~= error
+        if #available(iOS 18.0, *),
+           TranslationError.unsupportedSourceLanguage ~= error
             || TranslationError.unsupportedTargetLanguage ~= error
             || TranslationError.unsupportedLanguagePairing ~= error {
             return .unsupported

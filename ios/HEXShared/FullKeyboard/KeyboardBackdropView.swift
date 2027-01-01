@@ -63,8 +63,12 @@ final class KeyboardBackdropView: UIView {
         shade.backgroundColor = .black
         material.contentView.addSubview(shade)
         applyAppearance()
-        registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (view: KeyboardBackdropView, _) in
-            view.applyAppearance()
+        // iOS 17+ gets trait-change registration; iOS 16 falls back to
+        // traitCollectionDidChange in applyAppearanceIfNeeded below.
+        if #available(iOS 17.0, *) {
+            registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (view: KeyboardBackdropView, _) in
+                view.applyAppearance()
+            }
         }
     }
 
@@ -76,6 +80,14 @@ final class KeyboardBackdropView: UIView {
         material.frame = Self.frame(in: bounds)
         material.layer.cornerRadius = Self.cornerRadius(in: bounds)
         shade.frame = material.bounds
+    }
+
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        // iOS 16 fallback for registerForTraitChanges.
+        if #unavailable(iOS 17.0) {
+            applyAppearance()
+        }
     }
 
     private func applyAppearance() {

@@ -336,9 +336,13 @@ final class FullKeyboardView: UIView {
             .sink { [weak self] _ in self?.scheduleRefreshFromModel() }
             .store(in: &subscriptions)
 
-        registerForTraitChanges([UITraitUserInterfaceStyle.self, UITraitVerticalSizeClass.self]) { (view: FullKeyboardView, _) in
-            view.applyAppearance()
-            view.setNeedsLayout()
+        // iOS 17+ gets trait-change registration; iOS 16 falls back to
+        // traitCollectionDidChange in applyAppearanceIfNeeded below.
+        if #available(iOS 17.0, *) {
+            registerForTraitChanges([UITraitUserInterfaceStyle.self, UITraitVerticalSizeClass.self]) { (view: FullKeyboardView, _) in
+                view.applyAppearance()
+                view.setNeedsLayout()
+            }
         }
 
         let initialSettings = FullKeyboardSettings()
@@ -826,6 +830,15 @@ final class FullKeyboardView: UIView {
     }
 
     // MARK: - State
+
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        // iOS 16 fallback for registerForTraitChanges.
+        if #unavailable(iOS 17.0) {
+            applyAppearance()
+            setNeedsLayout()
+        }
+    }
 
     func applyAppearance() {
         let isDark = appearanceOverride

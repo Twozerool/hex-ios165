@@ -11,7 +11,7 @@ import SwiftUI
 /// own Automatic pick, into the target. Turning translation on or picking a target here asks
 /// Apple for the pair's packs at once, with its own download sheet; opening the page only
 /// shows where the pair stands, with the download button.
-@available(iOS 17.4, *)
+@available(iOS 18.0, *)
 struct TranslateDictationRow: View {
     @State private var enabled = DictationTranslationSettings().isEnabled
     @State private var target = DictationTranslationSettings().targetLanguage

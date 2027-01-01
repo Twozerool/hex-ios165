@@ -121,8 +121,8 @@ struct DictationSettingsPage: View {
 
                 SettingsDivider()
 
-                if #available(iOS 17.4, *) {
-                    // Apple's Translation framework is iOS 17.4+; the row stays hidden below.
+                if #available(iOS 18.0, *) {
+                    // Apple's Translation framework is iOS 18+; the row stays hidden below.
                     TranslateDictationRow()
                 }
                     .padding(.horizontal, 16)

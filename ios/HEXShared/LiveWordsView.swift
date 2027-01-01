@@ -135,8 +135,7 @@ final class LiveWordsView: UIView {
             scrolled = target
             let place = { self.scroller.bounds.origin.y = target }
             if moves {
-                UIView.animate(springDuration: LiveWordsMotion.scroll, bounce: 0, initialSpringVelocity: 0, delay: 0,
-                               options: [.beginFromCurrentState, .allowUserInteraction], animations: place)
+                HexAnimate.spring(duration: LiveWordsMotion.scroll, animations: place)
             } else {
                 place()
             }

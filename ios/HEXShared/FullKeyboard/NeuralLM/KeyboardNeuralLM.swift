@@ -539,6 +539,11 @@ nonisolated final class KeyboardNeuralLM: TypingLMScoring, @unchecked Sendable {
     }
 
     private static func neuralEngineShare(_ url: URL) async -> Double {
+        if #unavailable(iOS 17.4) {
+            // iOS 16/17.0-17.3 can't load a compute plan; report no plan knowledge and
+            // let the model pick its own compute units.
+            return 0
+        }
         let configuration = MLModelConfiguration()
         configuration.computeUnits = .cpuAndNeuralEngine
         guard let plan = try? await MLComputePlan.load(contentsOf: url, configuration: configuration),

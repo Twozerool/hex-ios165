@@ -98,11 +98,11 @@ struct ContentView: View {
         .preferredColorScheme(.dark)
         .background {
             // Translate what I say's session before iOS 26 (TranslationSessionHost).
-            // The Translation framework itself is iOS 17.4+, so below that there is
-            // no session to host and the experiment is hidden in Settings.
+            // Apple's Translation framework (LanguageAvailability is iOS 18+), so below
+            // that there is no session to host and the experiment is hidden in Settings.
             if #available(iOS 26.0, *) {
                 EmptyView()
-            } else if #available(iOS 17.4, *) {
+            } else if #available(iOS 18.0, *) {
                 TranslationSessionHostView()
             }
         }

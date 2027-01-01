@@ -122,7 +122,7 @@ struct MeetingsListView: View {
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
         .environment(\.defaultMinListRowHeight, 0)
-        .contentMarginsCompat(.bottom, 12, for: .scrollContent)
+        .contentMarginsCompat(.bottom, 12)
         .scrollDismissesKeyboard(.immediately)
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if controller.activeID == nil { recordBar }

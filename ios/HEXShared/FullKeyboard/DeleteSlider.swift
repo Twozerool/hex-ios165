@@ -206,7 +206,7 @@ final class DeleteSliderView: UIView {
     }
 
     private func spring(_ layer: CALayer, _ path: String, from: CGFloat, to: CGFloat) {
-        let spring = CASpringAnimation(perceptualDuration: Motion.home, bounce: 0)
+        let spring = HexLayerMotion.spring(perceptualDuration: Motion.home, bounce: 0)
         spring.keyPath = path
         spring.fromValue = from
         spring.toValue = to

@@ -326,13 +326,23 @@ final class KeyboardCohereNano {
     }
 
     nonisolated private static var hasNeuralEngine: Bool {
-        MLModel.availableComputeDevices.contains { device in
+        if #unavailable(iOS 17.0) {
+            // iOS 16 can't ask for compute devices; assume no ANE and let the model
+            // run wherever CoreML puts it.
+            return false
+        }
+        return MLModel.availableComputeDevices.contains { device in
             if case .neuralEngine = device { return true }
             return false
         }
     }
 
     nonisolated private static func plansNeuralEngine(_ encoderURL: URL) async -> Bool {
+        if #unavailable(iOS 17.4) {
+            // iOS 16/17.0-17.3 can't load a compute plan; skip the plan check and let
+            // the model pick its own compute units.
+            return false
+        }
         let config = MLModelConfiguration()
         config.computeUnits = .cpuAndNeuralEngine
         guard let plan = try? await MLComputePlan.load(contentsOf: encoderURL, configuration: config),

@@ -9,7 +9,7 @@ import SwiftUI
 /// in as spoken, and Settings says why (`TranslationFailure.Reason.needsHexOpen`).
 @MainActor
 @Observable
-@available(iOS 17.4, *)
+@available(iOS 18.0, *)
 final class TranslationSessionHost: ObservableObject {
     static let shared = TranslationSessionHost()
 
@@ -68,7 +68,7 @@ final class TranslationSessionHost: ObservableObject {
 }
 
 /// Hosts `TranslationSessionHost`'s session in Hex's window, before iOS 26.
-@available(iOS 17.4, *)
+@available(iOS 18.0, *)
 struct TranslationSessionHostView: View {
     private let host = TranslationSessionHost.shared
 

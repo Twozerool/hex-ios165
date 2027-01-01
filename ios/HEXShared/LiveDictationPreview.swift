@@ -278,12 +278,7 @@ final class LiveDictationPreviewHost {
     private static let log = Logger(subsystem: "anomaly.hex.mobile.keyboard", category: "capture-probe")
 
     private static func spring(_ duration: TimeInterval, _ changes: @escaping () -> Void, completion: (() -> Void)? = nil) {
-        UIView.animate(
-            springDuration: duration, bounce: 0, initialSpringVelocity: 0, delay: 0,
-            options: [.beginFromCurrentState, .allowUserInteraction],
-            animations: changes,
-            completion: { _ in completion?() }
-        )
+        HexAnimate.spring(duration: duration, animations: changes, completion: { done in completion?() })
     }
 
     /// Where the keys were, under the recording bar to the keyboard's bottom.

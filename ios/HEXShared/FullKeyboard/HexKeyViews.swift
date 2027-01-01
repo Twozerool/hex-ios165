@@ -262,8 +262,9 @@ enum StripMotion {
         _ changes: @escaping @MainActor @Sendable () -> Void,
         completion: (@MainActor @Sendable (Bool) -> Void)? = nil
     ) {
-        UIView.animate(
-            springDuration: duration, bounce: 0, initialSpringVelocity: 0, delay: delay * MotionDebug.slow,
+        HexAnimate.spring(
+            duration: duration,
+            delay: delay * MotionDebug.slow,
             options: fresh ? [.allowUserInteraction] : [.beginFromCurrentState, .allowUserInteraction],
             animations: changes, completion: completion
         )
@@ -427,12 +428,14 @@ final class HexKeyRecordingPanel: UIView {
         ) {
             self.doneButton.symbol = toSpinner ? nil : "checkmark"
         }
-        UIView.animate(
-            springDuration: StripMotion.settle, bounce: 0, initialSpringVelocity: 0,
+        HexAnimate.spring(
+            duration: StripMotion.settle,
             delay: (toSpinner ? 0.06 : 0) * MotionDebug.slow,
-            options: [.beginFromCurrentState, .allowUserInteraction], animations: changes
-        ) { _ in
-            if !toSpinner, !self.showsSpinner { self.doneSpinner.stopAnimating() }
+            completion: { _ in
+                if !toSpinner, !self.showsSpinner { self.doneSpinner.stopAnimating() }
+            }
+        ) {
+            changes()
         }
     }
 

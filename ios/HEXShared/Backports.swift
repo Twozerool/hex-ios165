@@ -31,9 +31,9 @@ extension View {
 
     /// No-op below iOS 17 (content margins are a refinement, not a requirement).
     @ViewBuilder
-    func contentMarginsCompat(_ edges: Edge = .all, _ length: CGFloat?, for placement: ContentMarginPlacement = .automatic) -> some View {
+    func contentMarginsCompat(_ edges: Edge.Set, _ length: CGFloat?) -> some View {
         if #available(iOS 17.0, *) {
-            contentMargins(edges, length, for: placement)
+            contentMargins(edges, length, for: .scrollContent)
         } else {
             self
         }
@@ -82,5 +82,48 @@ enum Haptics {
 
     static func error() {
         UINotificationFeedbackGenerator().notificationOccurred(.error)
+    }
+}
+
+
+// MARK: - UIKit spring animations (iOS 17 overloads back-ported)
+
+@MainActor
+enum HexAnimate {
+    /// iOS 16 fallback for `UIView.animate(springDuration:bounce:)` (bounce 0 → a
+    /// critically damped spring, so `usingSpringWithDamping: 1` matches it).
+    static func spring(
+        duration: TimeInterval,
+        delay: TimeInterval = 0,
+        options: UIView.AnimationOptions = [.beginFromCurrentState, .allowUserInteraction],
+        animations: @escaping () -> Void,
+        completion: ((Bool) -> Void)? = nil
+    ) {
+        if #available(iOS 17.0, *) {
+            UIView.animate(springDuration: duration, bounce: 0, initialSpringVelocity: 0,
+                           delay: delay, options: options, animations: animations, completion: completion)
+        } else {
+            UIView.animate(withDuration: duration, delay: delay,
+                           usingSpringWithDamping: 1.0, initialSpringVelocity: 0,
+                           options: options, animations: animations, completion: completion)
+        }
+    }
+}
+
+enum HexLayerMotion {
+    /// iOS 16 fallback for `CASpringAnimation(perceptualDuration:bounce:)`: a critically
+    /// damped mass-spring that settles in about the perceptual duration.
+    static func spring(perceptualDuration: TimeInterval, bounce: Double) -> CASpringAnimation {
+        if #available(iOS 17.0, *) {
+            return CASpringAnimation(perceptualDuration: perceptualDuration, bounce: bounce)
+        }
+        let spring = CASpringAnimation()
+        let settle = max(0.01, perceptualDuration)
+        let omega = 2.0 / settle
+        spring.stiffness = omega * omega
+        spring.damping = 2.0 * omega
+        spring.mass = 1.0
+        spring.duration = settle
+        return spring
     }
 }
