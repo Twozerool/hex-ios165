@@ -5,7 +5,6 @@ import UIKit
 
 /// Live keyboard setup state, read from the system and the App Group.
 @MainActor
-@Observable
 final class KeyboardSetupMonitor: ObservableObject {
     #if HEX_RESEARCH
     static let keyboardBundleID = "anomaly.hex.mobile.research.keyboard"
@@ -17,7 +16,7 @@ final class KeyboardSetupMonitor: ObservableObject {
     private let observers = NotificationObservers()
 
     /// nil when iOS doesn't say which keyboards are enabled.
-    @Published private(set) var keyboardAdded: Bool?
+    @Published private(set) var keyboardAdded: Bool? = nil
     @Published private(set) var fullAccess = KeyboardFullAccess.unconfirmed
     @Published private(set) var microphone = AVAudioSession.sharedInstance().recordPermission
     /// True once the keyboard has seen iOS ask Allow Paste (or refuse a read), and false
@@ -26,7 +25,7 @@ final class KeyboardSetupMonitor: ObservableObject {
     /// When Hex last came to the foreground (KeyboardFullAccess.resolve).
     @Published private(set) var activeSince: TimeInterval
 
-    @Published var fullAccessOn: Bool { fullAccess == .on }
+    var fullAccessOn: Bool { fullAccess == .on }
 
     init(bridge: KeyboardBridge = KeyboardBridge(), activeSince: TimeInterval = Date().timeIntervalSince1970) {
         self.bridge = bridge

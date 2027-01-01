@@ -9,10 +9,10 @@ struct DictationLanguageRow: View {
     @ObservedObject var dictation: DictationController
     @Environment(\.scenePhase) private var scenePhase
     @State private var options: [SpeechLanguageOption] = []
-    @State private var automaticName: String?
+    @State private var automaticName: String? = nil
     /// While Automatic follows the space bar, the line naming each keyboard language's
     /// dictation language ("Follows keyboard: English (US) · Spanish (US)").
-    @State private var followsKeyboard: String?
+    @State private var followsKeyboard: String? = nil
     /// The keyboard's quick switch (`LanguageSettings.keyboardLanguageChoices`).
     @State private var keyboardChoices: [String] = []
     /// Before iOS 26: where the languages come from.

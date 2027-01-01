@@ -10,7 +10,6 @@ import SwiftUI
 /// (`forgetMobileData`). The decision is kept in the App Group, so a download Hex picks up at
 /// the next launch keeps it. `--simulate-cellular` (simulator scenes) reads as off Wi-Fi.
 @MainActor
-@Observable
 final class SpeechModelDownloadNetwork: ObservableObject {
     static let shared = SpeechModelDownloadNetwork(
         isUnmetered: ProcessInfo.processInfo.arguments.contains(cellularLaunchArgument) ? false : nil,
@@ -20,9 +19,9 @@ final class SpeechModelDownloadNetwork: ObservableObject {
     static let cellularLaunchArgument = "--simulate-cellular"
 
     /// Whether the connection is one to download on by itself; nil until the monitor says.
-    @Published private(set) var isUnmetered: Bool?
+    @Published private(set) var isUnmetered: Bool? = nil
     /// The model whose download may use mobile data (`SpeechModelChoice.rawValue`).
-    @Published private(set) var mobileDataModel: String?
+    @Published private(set) var mobileDataModel: String? = nil
     private let defaults: UserDefaults?
     private let watchesConnection: Bool
     private var monitor: NWPathMonitor?
@@ -99,7 +98,6 @@ final class SpeechModelDownloadNetwork: ObservableObject {
 /// or after Use mobile data (`SpeechModelDownloadNetwork`); turned on by hand, at once on any
 /// connection.
 @MainActor
-@Observable
 final class KeyboardParakeetDownload: ObservableObject {
     static let shared = KeyboardParakeetDownload()
 
@@ -166,7 +164,7 @@ final class KeyboardParakeetDownload: ObservableObject {
         return total
     }
 
-    @Published var isDownloaded: Bool { SpeechModelStore.isComplete(ParakeetTranscriber.cacheDirectory) }
+    var isDownloaded: Bool { SpeechModelStore.isComplete(ParakeetTranscriber.cacheDirectory) }
 
     /// What holds the download back now, nil once it may start by itself.
     var hold: Hold? {

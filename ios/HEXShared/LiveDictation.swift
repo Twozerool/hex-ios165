@@ -90,7 +90,7 @@ protocol LiveTranscriptSource: AnyObject {
 /// never refreshes the rest of the keyboard.
 @MainActor
 final class LiveDictationText: ObservableObject {
-    @Published private(set) var transcript: LiveTranscript?
+    @Published private(set) var transcript: LiveTranscript? = nil
     /// Settings › Dictation's two switches as this dictation started.
     private(set) var showsPreview = true
     private(set) var typesIntoField = false

@@ -168,7 +168,7 @@ final class KeyboardViewModel: ObservableObject {
     @Published var isModelInstalled = false
     @Published private(set) var isWarmAvailable = false
     @Published private(set) var stagePhase: StagePhase = .idle
-    @Published private(set) var statusMessage: String?
+    @Published private(set) var statusMessage: String? = nil
     /// Why Dictate opens Hex when in-keyboard dictation can't take it, fed by `KeyboardViewController`.
     var opensHexReason: KeyboardSelfDictation.Reason?
 
@@ -226,7 +226,7 @@ final class KeyboardViewModel: ObservableObject {
 
     /// What the last dictation tap said instead of dictating (`KeyboardDictationBlock`), for
     /// `dictationBlockDuration` or until its ✕, its Open Hex, or a route that dictates here.
-    @Published private(set) var dictationBlock: KeyboardDictationBlock?
+    @Published private(set) var dictationBlock: KeyboardDictationBlock? = nil
     private var dictationBlockWork: Task<Void, Never>?
     static let dictationBlockDuration: Duration = .seconds(8)
 
@@ -304,21 +304,21 @@ final class KeyboardViewModel: ObservableObject {
     @Published var activeTray: PickerTray = .none
     /// Settings › Dictation language (nil for Automatic), what Automatic resolves to, and the
     /// languages the keyboard's quick switch offers. Empty choices hide the switch.
-    @Published var dictationLanguage: String?
-    @Published var automaticLanguage: String?
+    @Published var dictationLanguage: String? = nil
+    @Published var automaticLanguage: String? = nil
     @Published var languageChoices: [String] = []
     /// Every other language Apple Speech has, for More languages… (`DictationLanguageSwitch.more`).
     @Published var moreLanguages: [String] = []
     /// The language a long press on its chip offered to remove: Remove shows beside it.
-    @Published var removingLanguage: String?
+    @Published var removingLanguage: String? = nil
     /// Translate what I say's target (BCP 47) while it is on, else nil.
-    @Published var translationTarget: String?
+    @Published var translationTarget: String? = nil
     /// The last dictation went in as spoken while Translate what I say was on: both keyboards
     /// say so for a few seconds, with the fix, which opens Hex's Settings.
-    @Published var translationNote: TranslationFailure?
+    @Published var translationNote: TranslationFailure? = nil
     /// Translate what I say's target whether it is on or off, for the keyboards' Translate to
     /// <language> switch; nil hides the switch (no Apple translation before iOS 26).
-    @Published var translationLanguage: String?
+    @Published var translationLanguage: String? = nil
     /// The targets the full keyboard's Hex key menu offers (`DictationTranslationSettings.targetChoices`).
     @Published var translationTargetChoices: [String] = []
     /// The dictation bar's emoji key: Settings › Keyboard › Emoji, in a field that takes emoji.
@@ -326,10 +326,10 @@ final class KeyboardViewModel: ObservableObject {
     /// A finished dictation the keyboard didn't insert by itself (it missed its moment, or
     /// the keyboard came back in another field): the full keyboard's strip and the dictation
     /// bar's top row offer Paste dictation, which calls `onPasteDictation`.
-    @Published var offeredDictation: String?
+    @Published var offeredDictation: String? = nil
     /// Where an offered dictation stopped when the keyboard closed during it, said beside
     /// Paste dictation for a few seconds (`showStoppedNote`).
-    @Published private(set) var offeredDictationStoppedAfter: TimeInterval?
+    @Published private(set) var offeredDictationStoppedAfter: TimeInterval? = nil
     private var stoppedNoteWork: Task<Void, Never>?
     static let stoppedNoteDuration: Duration = .seconds(8)
 

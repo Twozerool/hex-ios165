@@ -4,7 +4,6 @@ import SwiftUI
 
 /// Observable download state for Settings › Labs › 14-language speech model (`HEXMobile` only).
 @MainActor
-@Observable
 final class CohereNanoDownload: ObservableObject {
     typealias InstallRunner = @Sendable (
         _ progress: @escaping @Sendable (Int64, Int64) -> Void,

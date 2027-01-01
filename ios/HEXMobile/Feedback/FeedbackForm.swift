@@ -8,7 +8,7 @@ struct FeedbackRow: View {
     let screen: String
     var dictation: DictationController?
     var divider = false
-    @State private var form: FeedbackFormStart?
+    @State private var form: FeedbackFormStart? = nil
 
     var body: some View {
         if Feedback.isAvailable {

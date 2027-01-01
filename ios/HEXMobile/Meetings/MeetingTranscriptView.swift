@@ -11,8 +11,8 @@ struct MeetingTranscriptView: View {
     /// Beside the list, where leaving a deleted meeting is the list's to do.
     var isPane = false
     @State private var section = Section.transcript
-    @State private var renaming: MeetingSpeaker?
-    @State private var confirming: Confirmation?
+    @State private var renaming: MeetingSpeaker? = nil
+    @State private var confirming: Confirmation? = nil
     @StateObject private var player = MeetingPlayer()
     @State private var copies = 0
     @State private var showsCopied = false

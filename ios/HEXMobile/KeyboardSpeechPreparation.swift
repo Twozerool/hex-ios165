@@ -14,7 +14,6 @@ import Observation
 /// Before iOS 26, and where Speech lists no language at all, the Hex key hands dictation to
 /// Hex, so Hex's own model is the one that counts.
 @MainActor
-@Observable
 final class KeyboardSpeechPreparation: ObservableObject {
     enum State: Equatable {
         case checking

@@ -7,9 +7,9 @@ struct MeetingsListView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ObservedObject var controller: MeetingsController
     @State private var query = ""
-    @State private var deleting: Meeting?
+    @State private var deleting: Meeting? = nil
     /// The meeting beside the list, in a wide window.
-    @State private var chosen: String?
+    @State private var chosen: String? = nil
 
     private var past: [Meeting] { controller.meetings.filter { $0.id != controller.activeID } }
     private var shown: [Meeting] { query.isEmpty ? past : past.filter { $0.matches(query) } }

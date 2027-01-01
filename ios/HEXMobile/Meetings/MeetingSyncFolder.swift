@@ -77,7 +77,6 @@ nonisolated struct MeetingExport: Sendable {
 /// The folder meetings are copied to: any one Files can open, such as iCloud Drive or a
 /// Tailscale drive. Hex has no server in it.
 @MainActor
-@Observable
 final class MeetingSyncFolder: ObservableObject {
     enum State: Equatable {
         case idle
@@ -91,8 +90,8 @@ final class MeetingSyncFolder: ObservableObject {
 
     @Published private(set) var state = State.idle
     /// The picked folder's name, nil without one.
-    @Published private(set) var name: String?
-    @Published private(set) var lastSynced: Date?
+    @Published private(set) var name: String? = nil
+    @Published private(set) var lastSynced: Date? = nil
     typealias Writer = @Sendable ([MeetingExport], Data) async -> Outcome
 
     private let defaults: UserDefaults
@@ -107,7 +106,7 @@ final class MeetingSyncFolder: ObservableObject {
         lastSynced = defaults.object(forKey: Self.lastSyncedKey) as? Date
     }
 
-    @Published var isOn: Bool { name != nil }
+    var isOn: Bool { name != nil }
 
     /// Remembers a folder the document picker handed over.
     func choose(_ url: URL) {

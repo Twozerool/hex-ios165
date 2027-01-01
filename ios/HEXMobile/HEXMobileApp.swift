@@ -7,7 +7,7 @@ struct HEXMobileApp: App {
     @StateObject private var dictation = DictationController.shared
     @State private var openedFromKeyboard = Self.initialOpenedFromKeyboard
     @State private var showSetup = SettingsSnapshotFixture.showsSetupSheet
-    @State private var openPage: SettingsPage?
+    @State private var openPage: SettingsPage? = nil
     @StateObject private var meetings = Self.meetingsController
     /// Counts the keyboard's Open Hex taps from the Hex key menu: each one shows Home.
     @State private var homeRequests = 0

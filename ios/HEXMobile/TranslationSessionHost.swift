@@ -8,14 +8,13 @@ import SwiftUI
 /// background (a dictation finished from the keyboard): one that isn't done within `wait` goes
 /// in as spoken, and Settings says why (`TranslationFailure.Reason.needsHexOpen`).
 @MainActor
-@Observable
 @available(iOS 18.0, *)
 final class TranslationSessionHost: ObservableObject {
     static let shared = TranslationSessionHost()
 
     static let wait: Duration = .seconds(10)
 
-    @Published private(set) var configuration: TranslationSession.Configuration?
+    @Published private(set) var configuration: TranslationSession.Configuration? = nil
     /// Texts waiting for a session, in order.
     private var queue: [(id: UUID, text: String)] = []
     /// Every translation not answered yet, queued or in a session.

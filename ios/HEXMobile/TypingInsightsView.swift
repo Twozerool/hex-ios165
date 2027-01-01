@@ -7,7 +7,7 @@ struct TypingInsightsView: View {
     @State private var snapshot = TypingJournalSnapshot()
     @State private var disabledFixes: Set<String> = []
     @State private var showingAllFixes = false
-    @State private var editingFix: TypingJournalFix?
+    @State private var editingFix: TypingJournalFix? = nil
     @State private var confirmingDelete = false
 
     var body: some View {
@@ -278,7 +278,7 @@ private struct TypingFixEditSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var typed: String
     @State private var final: String
-    @FocusState private var focusedField: Field?
+    @FocusState private var focusedField: Field? = nil
 
     init(
         fix: TypingJournalFix,

@@ -5,7 +5,6 @@ import os
 /// Sends one feedback request, with its upload's progress, retrying as `FeedbackRetry` says
 /// with the same body and Idempotency-Key, so a retry can never make a second issue.
 @MainActor
-@Observable
 final class FeedbackSender: ObservableObject {
     /// 0…1 while the body uploads.
     @Published private(set) var progress: Double = 0

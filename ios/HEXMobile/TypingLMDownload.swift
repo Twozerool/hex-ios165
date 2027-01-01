@@ -273,7 +273,6 @@ private nonisolated final class TypingLMArchiveWriter: NSObject, URLSessionDataD
 /// until asked again when cancelled (for this session) or removed (`removedByUserKey`). Tapping
 /// Download is the go-ahead for any connection.
 @MainActor
-@Observable
 final class TypingLMDownload: ObservableObject {
     typealias InstallRunner = @Sendable (
         _ progress: @escaping @Sendable (Double) -> Void,

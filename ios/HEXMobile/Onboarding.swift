@@ -109,7 +109,7 @@ struct OnboardingView: View {
     @ObservedObject var dictation: DictationController
     @ObservedObject var monitor: KeyboardSetupMonitor
     @ObservedObject var keyboardSpeech: KeyboardSpeechPreparation
-    @Binding var page: OnboardingPage?
+    @Binding var page: OnboardingPage? = nil
     @Namespace private var pillSpace
     @State private var tryText = OnboardingFixture.current == .tryDone ? "On my way, see you at ten." : ""
     @State private var fixtureModel: OnboardingModel? = OnboardingView.initialFixtureModel
@@ -701,7 +701,7 @@ private struct OnboardingPracticePage: View {
     @State private var dictated = OnboardingFixture.current == .tryDone
     @State private var heardNothing = OnboardingFixture.current == .tryEmpty
     @State private var keyboardActivity = 0
-    @State private var lastSwitchAt: Date?
+    @State private var lastSwitchAt: Date? = nil
     @State private var keyboardCameUpAt = Date.distantPast
     /// The previous value of the practice text: iOS 16's onChange hands on the new value only.
     @State private var previousText = ""
@@ -709,7 +709,7 @@ private struct OnboardingPracticePage: View {
     /// A keyboard switch by hand (not the keyboard coming up) since the page opened.
     @State private var switchedKeyboards = false
     /// Since when Hex's keyboard has been off screen after a switch.
-    @State private var hexKeyboardAwaySince: Date?
+    @State private var hexKeyboardAwaySince: Date? = nil
     /// Hex's keyboard didn't come on screen after a switch: the page says how to bring it up.
     @State private var hexKeyboardMissing = false
     /// Words that arrived while Hex's keyboard was on screen: only these count as typed.

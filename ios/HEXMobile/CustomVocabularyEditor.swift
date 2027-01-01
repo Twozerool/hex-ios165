@@ -9,7 +9,7 @@ struct CustomVocabularyEditor: View {
 
     @State private var terms: [String] = []
     @State private var draft = ""
-    @State private var notice: String?
+    @State private var notice: String? = nil
 
     private var isAtLimit: Bool {
         terms.count >= CustomVocabularySettings.maxTermCount

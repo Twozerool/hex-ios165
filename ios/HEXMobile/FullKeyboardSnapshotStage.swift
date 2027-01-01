@@ -17,7 +17,7 @@ import UIKit
 struct FullKeyboardSnapshotStage: View {
     let scene: String
     /// The `sequence` scene's dictation, once it lands in the field.
-    @State private var landed: String?
+    @State private var landed: String? = nil
 
     static var layout: KeyboardLanguage {
         argument(after: "--keyboard-layout").flatMap(KeyboardLanguage.init(rawValue:))

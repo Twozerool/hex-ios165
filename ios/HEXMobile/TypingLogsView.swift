@@ -7,13 +7,13 @@ struct TypingLogsView: View {
     @State private var days: [TypingLogDay] = []
     /// Event counts by day and size, counted off the main thread when a row shows.
     @State private var counts: [String: Int] = [:]
-    @State private var diagnosticLog: (url: URL, bytes: Int)?
+    @State private var diagnosticLog: (url: URL, bytes: Int)? = nil
     @State private var confirmingDelete = false
 
     #if HEX_RESEARCH
     @State var researchSplit = PromptDrill.Split.train
-    @State private var researchPreview: ResearchPreviewItem?
-    @State private var researchError: String?
+    @State private var researchPreview: ResearchPreviewItem? = nil
+    @State private var researchError: String? = nil
     @State private var readingResearch = false
     #endif
 

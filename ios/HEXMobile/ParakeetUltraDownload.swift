@@ -11,7 +11,6 @@ import SwiftUI
 /// further, it says what went wrong and waits for Try again (or, for a connection, the next
 /// time Hex comes to the front).
 @MainActor
-@Observable
 final class ParakeetUltraDownload: ObservableObject {
     typealias Transfer = @Sendable (
         _ directory: URL,
@@ -81,7 +80,7 @@ final class ParakeetUltraDownload: ObservableObject {
         min(30, 1 << max(1, min(tries, 5)))
     }
 
-    @Published var isRunning: Bool { task != nil }
+    var isRunning: Bool { task != nil }
 
     var total: Int64 {
         switch state {

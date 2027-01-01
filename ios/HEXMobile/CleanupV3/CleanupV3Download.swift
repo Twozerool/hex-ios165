@@ -12,15 +12,14 @@ import SwiftUI
 /// status row says which it is waiting for instead of leaving a switch reading On with nothing
 /// behind it.
 @MainActor
-@Observable
 final class CleanupV3Download: ObservableObject {
     static let shared = CleanupV3Download()
 
     /// Whether the connection is one a background download may use: Wi-Fi, not a personal hotspot
     /// or Low Data Mode. nil until the monitor's first report.
-    @Published private(set) var unmetered: Bool?
+    @Published private(set) var unmetered: Bool? = nil
 
-    @Published var isInstalled: Bool { CleanupV3Engine.shared.isInstalled }
+    var isInstalled: Bool { CleanupV3Engine.shared.isInstalled }
 
     /// The opt-in, kept in the App Group and mirrored here so the row reads it at once.
     @Published private(set) var allowsCellular = CleanupTaggerSettings().allowCellularDownload

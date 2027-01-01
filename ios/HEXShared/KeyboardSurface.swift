@@ -213,7 +213,7 @@ private struct RepeatDeleteKey: View {
     var glyphOpacity: Double = 1
     let onDelete: () -> Void
     @State private var isPressing = false
-    @State private var repeatTask: Task<Void, Never>?
+    @State private var repeatTask: Task<Void, Never>? = nil
 
     var body: some View {
         Image(systemName: "delete.left")
@@ -270,7 +270,7 @@ private struct TrackpadSpaceKey: View {
     @State private var startX: CGFloat = 0
     @State private var anchorX: CGFloat = 0
     @State private var lastX: CGFloat = 0
-    @State private var holdTask: Task<Void, Never>?
+    @State private var holdTask: Task<Void, Never>? = nil
 
     var body: some View {
         Text("space")
@@ -507,7 +507,7 @@ struct KeyboardSurfaceView: View {
 
     /// Push to talk on the well: the press, on the Hex key's state machine.
     @State private var hold = HexKeyGesture()
-    @State private var holdTimer: Task<Void, Never>?
+    @State private var holdTimer: Task<Void, Never>? = nil
     @State private var pressBegan = false
     /// This press's hold started the dictation, so the Dictate button's tap action skips it.
     @State private var holdTookPress = false

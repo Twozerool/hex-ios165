@@ -121,7 +121,6 @@ nonisolated enum MeetingDiarizer {
 
 /// The download behind Meetings › Settings › Speaker labels.
 @MainActor
-@Observable
 final class MeetingDiarizerStore: ObservableObject {
     enum State: Equatable {
         case idle
@@ -152,8 +151,8 @@ final class MeetingDiarizerStore: ObservableObject {
         state = runner.isInstalled() ? .ready : .idle
     }
 
-    @Published var isReady: Bool { state == .ready }
-    @Published var installedBytes: Int64 { isReady ? runner.installedBytes() : 0 }
+    var isReady: Bool { state == .ready }
+    var installedBytes: Int64 { isReady ? runner.installedBytes() : 0 }
 
     /// Starts the download, or goes on with one that stopped.
     func download() {

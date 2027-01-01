@@ -36,7 +36,6 @@ enum MeetingMicrophoneHold {
 /// Records a meeting into its `microphone.wav`: starts, pauses, follows calls and route changes,
 /// and keeps time by the samples on disk.
 @MainActor
-@Observable
 final class MeetingRecorder: ObservableObject {
     enum Pause: Equatable {
         case user
@@ -68,8 +67,8 @@ final class MeetingRecorder: ObservableObject {
         microphone.onEvent = { [weak self] in self?.handle($0) }
     }
 
-    @Published var isActive: Bool { state != .idle }
-    @Published var elapsed: TimeInterval { Double(writer?.samples ?? 0) / Double(MeetingWAV.sampleRate) }
+    var isActive: Bool { state != .idle }
+    var elapsed: TimeInterval { Double(writer?.samples ?? 0) / Double(MeetingWAV.sampleRate) }
 
     func requestPermission() async -> Bool { await microphone.requestPermission() }
 

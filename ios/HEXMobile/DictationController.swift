@@ -5,7 +5,6 @@ import SwiftUI
 import UIKit
 
 @MainActor
-@Observable
 final class DictationController: ObservableObject {
     static let shared = DictationController(
         autoPrepareOnInit: ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil,
@@ -78,19 +77,19 @@ final class DictationController: ObservableObject {
     @Published var modelPrepGeneration: UInt64 = 0
     /// The preparation now running, cancelled when a newer one replaces it.
     var preparationTask: Task<Void, Never>?
-    @Published private var meterTask: Task<Void, Never>?
-    @Published private var transcriptionTask: Task<Void, Never>?
-    @Published private var keyboardSessionTask: Task<Void, Never>?
+    @Published private var meterTask: Task<Void, Never>? = nil
+    @Published private var transcriptionTask: Task<Void, Never>? = nil
+    @Published private var keyboardSessionTask: Task<Void, Never>? = nil
 
-    @Published private var lastKeyboardCommandID: String?
-    @Published var lastHandledLaunchJobID: String?
+    @Published private var lastKeyboardCommandID: String? = nil
+    @Published var lastHandledLaunchJobID: String? = nil
     @Published private(set) var modelState: ModelState = .required
     @Published private(set) var capture: Capture = .idle
     @Published private(set) var warmSession: Session = .cold
-    @Published private var fixturePhase: Phase?
-    @Published private var keyboardResult: KeyboardResult?
-    @Published private var keyboardMessage: TimedMessage?
-    @Published var pendingHandoff: PendingKeyboardHandoff?
+    @Published private var fixturePhase: Phase? = nil
+    @Published private var keyboardResult: KeyboardResult? = nil
+    @Published private var keyboardMessage: TimedMessage? = nil
+    @Published var pendingHandoff: PendingKeyboardHandoff? = nil
     private var keepaliveBackoff = KeepaliveBackoff()
 
     /// Derived from `capture` and `modelState` (or `fixturePhase` for `--snap-state` scenes),
@@ -137,37 +136,37 @@ final class DictationController: ObservableObject {
         }
     }
     @Published var copied = false
-    @Published var keyboardSessionEnabled: Bool { warmSession.isWarm }
+    var keyboardSessionEnabled: Bool { warmSession.isWarm }
     private var rawKeyboardSessionRemaining: TimeInterval = 0
     @Published private(set) var keyboardSessionDisplayRemaining = "0:00"
-    @Published var keyboardSessionRemaining: TimeInterval { rawKeyboardSessionRemaining }
+    var keyboardSessionRemaining: TimeInterval { rawKeyboardSessionRemaining }
     private var lastPublishedSnapshotSignature: String?
     private var lastPublishedSnapshotAt: TimeInterval = -100
     @Published var warmDuration: WarmSessionDuration
     @Published private(set) var style: DictationStyle
     @Published private(set) var microphone: MicrophoneChoice
-    @Published var handoffNotice: String?
+    @Published var handoffNotice: String? = nil
     @Published var engine: DictationEngine = .undecided
-    @Published var engineName: String { engine.displayName }
+    var engineName: String { engine.displayName }
     @Published var transcriptionLanguage = "English"
     /// The BCP 47 identifier of `transcriptionLanguage`, for the steps that depend on it.
     @Published var transcriptionLanguageID = "en-US"
     /// Settings › Dictation language: a BCP 47 identifier, or nil for Automatic.
-    @Published private(set) var dictationLanguage: String?
+    @Published private(set) var dictationLanguage: String? = nil
     /// The keyboard's language Automatic followed when the model was last asked for
     /// (`LanguageSettings.keyboardDictationLanguage`), so a switch on the space bar prepares
     /// the new one.
-    @Published private var followedKeyboardLanguage: String?
+    @Published private var followedKeyboardLanguage: String? = nil
     /// A language change made while busy, applied once the dictation in flight is done.
     @Published var pendingLanguagePreparation = false
     /// Said once Automatic moved on from a language this iPhone can't dictate yet
     /// ("Russian isn't available on this iPhone yet. Hex switched to English.").
-    @Published var languageNotice: String?
+    @Published var languageNotice: String? = nil
     /// The language to offer (BCP 47) when the one chosen can't be dictated here yet.
-    @Published var languageOffer: String?
+    @Published var languageOffer: String? = nil
     /// What Home says beside the offer's Use <language> button
     /// (`SpeechModelUnavailable.lineBesideOffer`).
-    @Published var languageOfferLine: String?
+    @Published var languageOfferLine: String? = nil
     private let languageSettings: LanguageSettings
     /// The App Group switches that pick Hex's engine (`EngineSettings.current`), read again
     /// whenever Hex comes to the front.

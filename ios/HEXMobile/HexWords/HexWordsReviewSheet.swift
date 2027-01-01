@@ -18,7 +18,7 @@ struct HexWordsReviewSheet: View {
     @State private var parts = HexWordsMerge.Parts()
     @State private var useTheirs: Set<String> = []
     @State private var turnsOnVocabulary = false
-    @State private var added: HexWordsMergeResult?
+    @State private var added: HexWordsMergeResult? = nil
     @State private var undone = false
     @State private var closed = false
 

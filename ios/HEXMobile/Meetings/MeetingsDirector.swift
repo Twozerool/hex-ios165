@@ -60,15 +60,14 @@ final class ScriptedMicrophone: MeetingMicrophone {
 
 /// Plays `meetings-demo`: presses what a person would, where they would, and shows the touch.
 @MainActor
-@Observable
 final class MeetingsDirector: ObservableObject {
     static let shared = MeetingsDirector()
     /// The speaker whose rename sheet is open, by the script's hand.
-    @Published var renaming: String?
+    @Published var renaming: String? = nil
     @Published var typed = ""
     /// A finished meeting shows its notes instead of its transcript.
     @Published var showsNotes = MeetingsFixture.scene == "detail-notes"
-    @Published private(set) var touch: CGPoint?
+    @Published private(set) var touch: CGPoint? = nil
     fileprivate var targets: [String: NSHashTable<UIView>] = [:]
     private var started = false
 

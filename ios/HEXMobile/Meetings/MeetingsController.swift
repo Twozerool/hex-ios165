@@ -4,7 +4,6 @@ import Observation
 
 /// Labs › Meetings: one meeting recording at a time, the ones being transcribed, and the list.
 @MainActor
-@Observable
 final class MeetingsController: ObservableObject {
     static let shared = MeetingsController(dictation: DictationController.shared)
 
@@ -29,12 +28,12 @@ final class MeetingsController: ObservableObject {
 
     @Published private(set) var meetings: [Meeting] = []
     /// The meeting being recorded or paused.
-    @Published private(set) var activeID: String?
+    @Published private(set) var activeID: String? = nil
     @Published private(set) var stages: [String: Stage] = [:]
     /// Why the last thing asked of a meeting didn't work, by meeting; the list's own under "".
     @Published private(set) var problems: [String: String] = [:]
     /// Screens something other than a tap on a row asked for; Home goes there and clears it.
-    @Published private(set) var requestedPath: [MeetingRoute]?
+    @Published private(set) var requestedPath: [MeetingRoute]? = nil
     let recorder: MeetingRecorder
     let diarizer: MeetingDiarizerStore
     let sync: MeetingSyncFolder
@@ -126,7 +125,7 @@ final class MeetingsController: ObservableObject {
     func stage(_ id: String) -> Stage? { stages[id] }
     func problem(_ id: String = "") -> String? { problems[id] }
     func dismissProblem(_ id: String = "") { problems[id] = nil }
-    @Published var active: Meeting? { activeID.flatMap(meeting) }
+    var active: Meeting? { activeID.flatMap(meeting) }
     /// The meeting being transcribed, for Home's row.
     var processing: Meeting? {
         let underWay = meetings.filter { stages[$0.id] != nil }

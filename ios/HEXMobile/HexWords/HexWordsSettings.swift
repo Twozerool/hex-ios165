@@ -89,7 +89,7 @@ struct WordReplacementsPage: View {
     @State private var entries: [WordReplacement] = []
     @State private var heard = ""
     @State private var write = ""
-    @State private var problem: WordReplacementsSettings.Problem?
+    @State private var problem: WordReplacementsSettings.Problem? = nil
 
     var body: some View {
         Text(String(localized: "Hex writes these instead of the words it hears, matching whole words, up to 8. Yours win over fixes Hex learned."))
@@ -203,7 +203,7 @@ struct WordReplacementsPage: View {
 /// it), with the learned fixes in use only when the person includes them.
 struct WordsFilePage: View {
     @State private var includesLearned = false
-    @State private var status: String?
+    @State private var status: String? = nil
     @State private var opens = false
     @State private var learnedInUse = false
     @State private var canUndo = false

@@ -18,9 +18,9 @@ struct TranslateDictationRow: View {
     @State private var lastFailure = DictationTranslationSettings().lastFailure
     @State private var languages: [Locale.Language] = []
     /// Apple's answer for `checked`, the pair it was asked about.
-    @State private var status: TranslationPairStatus?
-    @State private var checked: Pair?
-    @State private var download: TranslationSession.Configuration?
+    @State private var status: TranslationPairStatus? = nil
+    @State private var checked: Pair? = nil
+    @State private var download: TranslationSession.Configuration? = nil
 
     private struct Pair: Equatable {
         let source: Locale.Language

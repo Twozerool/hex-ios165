@@ -60,7 +60,7 @@ struct ContentView: View {
     @State private var dictationOpensAtSpeechModel = false
     @State private var showAcknowledgements = false
     /// What's new, open over Home: once after an update (WhatsNew), or from its row.
-    @State private var whatsNew: WhatsNewRelease?
+    @State private var whatsNew: WhatsNewRelease? = nil
     /// Whether Hex went to the background, so only a real return starts the keyboard's check over.
     @State private var keyboardCheckWasInBackground = false
 

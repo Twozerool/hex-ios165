@@ -5,7 +5,6 @@ import SwiftUI
 /// Listens to a meeting's recording. Nothing opens the file or touches the audio session before
 /// Play is pressed.
 @MainActor
-@Observable
 final class MeetingPlayer: ObservableObject {
     @Published private(set) var isPlaying = false
     /// Seconds into the recording.
@@ -112,7 +111,7 @@ struct MeetingPlayerBar: View {
     @ObservedObject var player: MeetingPlayer
     let duration: TimeInterval
     let toggle: () -> Void
-    @State private var scrub: Double?
+    @State private var scrub: Double? = nil
 
     private var place: Double { scrub ?? min(1, max(0, player.time / max(1, duration))) }
 
