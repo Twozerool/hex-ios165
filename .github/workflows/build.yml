@@ -1,0 +1,64 @@
+name: Build Hex for iOS 16.5
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ios165-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select newest Xcode
+        run: |
+          ls -d /Applications/Xcode*.app
+          XCODE=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)
+          echo "Using $XCODE"
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+          swift --version
+
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          cd ios
+          xcodegen generate
+
+      - name: Build (unsigned, Release, iOS device)
+        run: |
+          cd ios
+          xcodebuild \
+            -project HEXMobile.xcodeproj \
+            -scheme HEXMobile \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            COMPRESS_APP_BUNDLES=YES \
+            | tee build.log | grep -E "error:|warning: .*(deprecated|unavailable)|BUILD" || true
+          tail -40 build.log
+
+      - name: Package unsigned IPA
+        run: |
+          APP=$(find ios/DerivedData/Build/Products -name "HEX.app" -type d | head -1)
+          test -n "$APP" || { echo "HEX.app not found"; exit 1; }
+          rm -rf Payload
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qry Hex-1.0.9-ios16.5-unsigned.ipa Payload
+          ls -la Hex-1.0.9-ios16.5-unsigned.ipa
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: hex-ios165-unsigned
+          path: Hex-1.0.9-ios16.5-unsigned.ipa
