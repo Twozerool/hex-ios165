@@ -1,3 +1,4 @@
+import Darwin
 import SwiftUI
 import UIKit
 
@@ -170,7 +171,7 @@ struct OnboardingHexagon: Shape {
         var path = Path()
         for i in 0...6 {
             let angle = Double(i) * .pi / 3 - .pi / 2
-            let point = CGPoint(x: c.x + r * cos(angle), y: c.y + r * sin(angle))
+            let point = CGPoint(x: c.x + r * CGFloat(Darwin.cos(angle)), y: c.y + r * CGFloat(Darwin.sin(angle)))
             if i == 0 { path.move(to: point) } else { path.addLine(to: point) }
         }
         return path

@@ -27,8 +27,8 @@ final class KeyboardSetupMonitor: ObservableObject {
 
     var fullAccessOn: Bool { fullAccess == .on }
 
-    init(bridge: KeyboardBridge = KeyboardBridge(), activeSince: TimeInterval = Date().timeIntervalSince1970) {
-        self.bridge = bridge
+    init(bridge: KeyboardBridge? = nil, activeSince: TimeInterval = Date().timeIntervalSince1970) {
+        self.bridge = bridge ?? KeyboardBridge()
         self.activeSince = activeSince
         refresh()
         // The keyboard says when it reports, so the sheet changes as soon as it opens.
