@@ -90,7 +90,7 @@ struct StripToolsMotion {
         duration = max(Self.join, spring.settlingDuration(target: (opening ? 1 : 0) - from, initialVelocity: velocity, epsilon: 0.002))
     }
 
-    private var spring: Spring { opening ? Self.open : Self.close }
+    private var spring: HexSpring { opening ? Self.open : Self.close }
     private var distance: Double { (opening ? 1 : 0) - from }
 
     private func progress(at time: TimeInterval) -> Double {

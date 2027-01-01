@@ -255,16 +255,17 @@ extension TypingLogTraits {
 /// but a field can still ask for a password, a code, or a card number without being secure.
 nonisolated enum TypingLogPrivacy {
     static let skippedContentTypes: Set<UITextContentType> = {
-        var types: Set<UITextContentType> = [
+        // The credit-card field kinds are iOS 17+ names; below that the field kinds
+        // don't exist, so there is nothing to skip.
+        guard #available(iOS 17.0, *) else {
+            return [.password, .newPassword, .oneTimeCode]
+        }
+        return [
             .password, .newPassword, .oneTimeCode,
-            .creditCardNumber, .creditCardType,
+            .creditCardNumber, .creditCardSecurityCode, .creditCardType,
             .creditCardExpiration, .creditCardExpirationMonth, .creditCardExpirationYear,
             .creditCardName, .creditCardGivenName, .creditCardMiddleName, .creditCardFamilyName,
         ]
-        if #available(iOS 17.0, *) {
-            types.insert(.creditCardSecurityCode)
-        }
-        return types
     }()
 
     static func skipReason(isSecure: Bool, textContentType: UITextContentType?) -> String? {
