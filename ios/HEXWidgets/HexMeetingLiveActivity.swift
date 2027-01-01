@@ -173,18 +173,29 @@ private struct MeetingControls: View {
                 .padding(.trailing, 6)
 
             if state.isRecording {
-                Button(intent: PauseHexMeetingIntent()) {
+                // Interactive Live Activity buttons are iOS 17+; below that the
+                // buttons render as plain labels and the meeting is controlled in Hex.
+                if #available(iOS 17.0, *) {
+                    Button(intent: PauseHexMeetingIntent()) {
+                        Image(systemName: "pause.fill")
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundStyle(HexTheme.textBase)
+                            .frame(width: 44, height: 44)
+                            .background(Color.white.opacity(0.13), in: Circle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Pause")
+                } else {
                     Image(systemName: "pause.fill")
                         .font(.system(size: 15, weight: .semibold))
                         .foregroundStyle(HexTheme.textBase)
-                        .frame(width: 42, height: 42)
-                        .background(Color.white.opacity(0.13), in: Circle())
+                        .frame(width: 44, height: 44)
+                        .background(Color.white.opacity(0.13), in: Capsule())
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Pause")
             }
 
-            Button(intent: StopHexMeetingIntent()) {
+            if #available(iOS 17.0, *) {
+                Button(intent: StopHexMeetingIntent()) {
                 HStack(spacing: 8) {
                     RoundedRectangle(cornerRadius: 3, style: .continuous)
                         .frame(width: 11, height: 11)
@@ -199,6 +210,19 @@ private struct MeetingControls: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Stop and transcribe")
+            } else {
+                HStack(spacing: 8) {
+                    RoundedRectangle(cornerRadius: 3, style: .continuous)
+                        .frame(width: 11, height: 11)
+                    Text("Stop")
+                        .font(.system(size: 15, weight: .semibold))
+                }
+                .foregroundStyle(.white)
+                .padding(.leading, 16)
+                .padding(.trailing, 18)
+                .frame(height: 44)
+                .background(HexTheme.meetingLive.gradient, in: Capsule())
+            }
         }
     }
 }

@@ -42,6 +42,7 @@ actor HexSystemCommandBus {
     }
 }
 
+@available(iOS 17.0, *)
 nonisolated struct StopHexDictationIntent: LiveActivityIntent {
     static let title: LocalizedStringResource = "Finish dictation"
     static let description = IntentDescription("Stops recording, transcribes on device and copies the text.")
@@ -55,6 +56,7 @@ nonisolated struct StopHexDictationIntent: LiveActivityIntent {
     }
 }
 
+@available(iOS 17.0, *)
 nonisolated struct CancelHexDictationIntent: LiveActivityIntent {
     static let title: LocalizedStringResource = "Cancel dictation"
     static let description = IntentDescription("Discards the recording.")

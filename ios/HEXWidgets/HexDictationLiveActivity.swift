@@ -80,17 +80,36 @@ private struct LockScreenBanner: View {
 
             if activeStage == .recording {
                 HStack(spacing: 6) {
-                    Button(intent: CancelHexDictationIntent()) {
+                    // Interactive Live Activity buttons are iOS 17+; below that the
+                    // activity can't be driven from the lock screen, so the buttons
+                    // become plain labels and dictation is finished in Hex itself.
+                    if #available(iOS 17.0, *) {
+                        Button(intent: CancelHexDictationIntent()) {
+                            Image(systemName: "xmark")
+                                .font(.system(size: 12, weight: .semibold))
+                                .foregroundStyle(HexTheme.textMuted)
+                                .frame(width: 34, height: 34)
+                                .background(HexTheme.layer02, in: Circle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Cancel")
+
+                        Button(intent: StopHexDictationIntent()) {
+                            Text("Done")
+                                .font(.system(size: 13, weight: .semibold))
+                                .foregroundStyle(HexTheme.textContrast)
+                                .padding(.horizontal, 14)
+                                .frame(height: 34)
+                                .background(HexTheme.bgContrast, in: Capsule())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Finish dictation")
+                    } else {
                         Image(systemName: "xmark")
                             .font(.system(size: 12, weight: .semibold))
                             .foregroundStyle(HexTheme.textMuted)
                             .frame(width: 34, height: 34)
                             .background(HexTheme.layer02, in: Circle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Cancel")
-
-                    Button(intent: StopHexDictationIntent()) {
                         Text("Done")
                             .font(.system(size: 13, weight: .semibold))
                             .foregroundStyle(HexTheme.textContrast)
@@ -98,8 +117,6 @@ private struct LockScreenBanner: View {
                             .frame(height: 34)
                             .background(HexTheme.bgContrast, in: Capsule())
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Finish dictation")
                 }
             }
         }

@@ -45,6 +45,7 @@ actor HexMeetingCommandBus {
     }
 }
 
+@available(iOS 17.0, *)
 nonisolated struct PauseHexMeetingIntent: LiveActivityIntent {
     static let title: LocalizedStringResource = "Pause meeting"
     static let isDiscoverable = false
@@ -57,6 +58,7 @@ nonisolated struct PauseHexMeetingIntent: LiveActivityIntent {
     }
 }
 
+@available(iOS 17.0, *)
 nonisolated struct StopHexMeetingIntent: LiveActivityIntent {
     static let title: LocalizedStringResource = "Stop and transcribe"
     static let isDiscoverable = false
