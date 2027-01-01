@@ -15,10 +15,6 @@ let package = Package(
             name: "FluidAudio",
             targets: ["FluidAudio"]
         ),
-        .executable(
-            name: "fluidaudiocli",
-            targets: ["FluidAudioCLI"]
-        ),
     ],
     dependencies: [],
     targets: [
