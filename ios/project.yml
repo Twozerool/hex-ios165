@@ -98,7 +98,8 @@ targets:
         OTHER_LDFLAGS: $(inherited) -weak_framework FoundationModels
         OTHER_SWIFT_FLAGS: $(inherited) -Xfrontend -disable-autolink-framework -Xfrontend FoundationModels
         PRODUCT_BUNDLE_IDENTIFIER: anomaly.hex.mobile
-        PRODUCT_NAME: HEX  HEXKeyboard:
+        PRODUCT_NAME: HEX
+  HEXKeyboard:
     type: app-extension
     platform: iOS
     sources:
